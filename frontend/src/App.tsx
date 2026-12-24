@@ -16,6 +16,7 @@ const Impressum = lazy(() => import('./pages/Impressum').then((m) => ({ default:
 const Datenschutz = lazy(() =>
   import('./pages/Datenschutz').then((m) => ({ default: m.Datenschutz })),
 );
+const Termin = lazy(() => import('./pages/Termin').then((m) => ({ default: m.Termin })));
 const NotFound = lazy(() =>
   import('./pages/NotFound').then((m) => ({ default: m.NotFound })),
 );
@@ -29,6 +30,7 @@ const router = createBrowserRouter([
       { path: 'blog', element: <BlogList /> },
       { path: 'blog/:slug', element: <BlogPost /> },
       { path: 'projekte/:slug', element: <ProjectDetail /> },
+      { path: 'termin', element: <Termin /> },
       { path: 'impressum', element: <Impressum /> },
       { path: 'datenschutz', element: <Datenschutz /> },
       { path: '*', element: <NotFound /> },

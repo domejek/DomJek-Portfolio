@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
+import { booking } from './booking.js';
 import projects from './data/projects.json' with { type: 'json' };
 import techStack from './data/tech-stack.json' with { type: 'json' };
 
@@ -21,7 +22,7 @@ const API_SECURITY_HEADERS = {
 
 // Feste App-Routen, falls dist/routes.json einmal fehlt. Die vollständige Liste
 // inklusive Blog- und Projekt-Slugs erzeugt frontend/scripts/generate-sitemap.mjs.
-const FALLBACK_ROUTES = new Set(['/', '/blog', '/impressum', '/datenschutz']);
+const FALLBACK_ROUTES = new Set(['/', '/blog', '/termin', '/impressum', '/datenschutz']);
 const FALLBACK_ROUTE_PATTERNS = [/^\/blog\/[^/]+$/, /^\/projekte\/[^/]+$/];
 const FILE_EXTENSION = /\.[a-z0-9]{1,8}$/i;
 
@@ -105,6 +106,8 @@ app.get('/api/tech-stack', (c) => {
         count: techStack.length
     });
 });
+
+app.route('/api/booking', booking);
 
 // Unbekannte Pfade: bekannte App-Routen bekommen das SPA-Shell mit 200,
 // unbekannte Navigationspfade dasselbe Shell mit echtem 404. Fehlende Dateien

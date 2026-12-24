@@ -5,6 +5,19 @@
   "account_id": "566f4dd831fd5d31fa23b41e6d57f0f0",
   "compatibility_date": "2026-04-13",
   "compatibility_flags": ["nodejs_compat_v2"],
+  // Terminbuchung über Cal.com. Beides ist öffentlich (cal.com/<username>/<slug>).
+  // Solange CALCOM_USERNAME leer ist, verweist /termin auf E-Mail und Telefon.
+  "vars": {
+    "CALCOM_USERNAME": "dominik-jeksties-wmepxv",
+    "CALCOM_EVENT_SLUG": "terminanfrage"
+  },
+  "ratelimits": [
+    {
+      "name": "BOOKING_RATE_LIMITER",
+      "namespace_id": "1201",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
   "assets": {
     "directory": "../frontend/dist",
     "binding": "ASSETS",
