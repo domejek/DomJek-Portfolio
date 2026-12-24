@@ -25,15 +25,14 @@ afterEach(() => {
 
 const start = new Date(Date.now() + 7 * 86_400_000).toISOString();
 const valid = {
-    topic: 'job',
+    topic: 'Technischer Austausch',
     duration: 30,
     start,
     timeZone: 'Europe/Berlin',
     name: 'Erika\nMuster',
     email: 'erika@example.com',
     company: 'Muster GmbH',
-    link: 'https://example.com/job',
-    message: 'Wir suchen Verstärkung im Backend-Team.'
+    message: 'Mich interessiert Ihr Grafana-Setup.'
 };
 
 const post = (body, headers = {}, env = undefined) =>
@@ -90,23 +89,25 @@ test('Buchung: überträgt Angaben an Cal.com und meldet den Status', async () =
     assert.equal(sent.lengthInMinutes, 30);
     assert.equal(
         sent.bookingFieldsResponses.notes,
-        'Anlass: Stellenangebot\nUnternehmen / Organisation: Muster GmbH\nLink: https://example.com/job\n\nWir suchen Verstärkung im Backend-Team.'
+        'Anlass: Technischer Austausch\nUnternehmen / Organisation: Muster GmbH\n\nMich interessiert Ihr Grafana-Setup.'
     );
     assert.equal(calls[0].init.headers.Authorization, undefined);
+
+    await post({ ...valid, company: '', message: '' });
+    assert.equal(JSON.parse(calls[1].init.body).bookingFieldsResponses.notes, 'Anlass: Technischer Austausch');
 });
 
 test('Buchung: meldet ungültige Felder', async () => {
     mockCal(201, {});
     const response = await post({
         ...valid,
-        topic: 'toString',
+        topic: ' x ',
         email: 'nope',
-        link: 'javascript:alert(1)',
         start: '2020-01-01T00:00:00.000Z',
-        message: 'kurz'
+        message: 'x'.repeat(2001)
     });
     assert.equal(response.status, 400);
-    assert.deepEqual((await response.json()).fields, ['topic', 'start', 'email', 'link', 'message']);
+    assert.deepEqual((await response.json()).fields, ['topic', 'start', 'email', 'message']);
     assert.equal((await post(null)).status, 400);
     assert.equal(calls.length, 0);
 });

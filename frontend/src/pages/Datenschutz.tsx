@@ -79,8 +79,7 @@ export function Datenschutz() {
             Termin anfragen
           </Link>{' '}
           können Sie ein Online-Gespräch anfragen. Verarbeitet werden Name, E-Mail-Adresse, Anlass,
-          Nachricht, gewünschter Termin und Zeitzone sowie die freiwilligen Angaben Unternehmen und
-          Link. Ihre IP-Adresse wird kurzzeitig genutzt, um massenhafte Anfragen zu verhindern.
+          gewünschter Termin und Zeitzone sowie die freiwilligen Angaben Unternehmen und Nachricht. Ihre IP-Adresse wird kurzzeitig genutzt, um massenhafte Anfragen zu verhindern.
         </p>
         <p>
           Für Terminverwaltung und E-Mail-Benachrichtigungen wird Cal.com eingesetzt, ein Dienst der

@@ -58,7 +58,7 @@ try {
             body: {
                 title: 'Terminanfrage',
                 slug: SLUG,
-                description: 'Kennenlernen, Stellenangebot, Projekt oder Event.',
+                description: 'Online-Gespräch, Thema frei wählbar.',
                 lengthInMinutes: 30,
                 lengthInMinutesOptions: [15, 30, 60],
                 slotInterval: 30,
