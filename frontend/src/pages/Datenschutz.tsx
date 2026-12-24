@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { LegalPage, LegalSection } from '../components/legal/LegalPage';
 import { addressLines, legal } from '../data/legal';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -15,7 +16,8 @@ export function Datenschutz() {
       <p className="leading-relaxed">
         Diese Erklärung informiert darüber, welche personenbezogenen Daten beim Besuch dieser Website
         verarbeitet werden und welche Rechte daraus folgen. Die Website ist eine rein informative
-        Portfolio-Seite ohne Benutzerkonten, Shop oder Kontaktformular.
+        Portfolio-Seite ohne Benutzerkonten oder Shop. Über ein Formular können Termine angefragt
+        werden.
       </p>
 
       <LegalSection title="Verantwortlicher">
@@ -67,6 +69,36 @@ export function Datenschutz() {
           Art. 6 Abs. 1 lit. b DSGVO bei vertragsbezogenen Anfragen, ansonsten Art. 6 Abs. 1 lit. f
           DSGVO. Die Daten werden gelöscht, sobald die Anfrage abschließend bearbeitet ist und keine
           gesetzlichen Aufbewahrungspflichten entgegenstehen.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Terminanfragen">
+        <p>
+          Unter{' '}
+          <Link to="/termin" className="text-primary underline underline-offset-2 hover:text-primary-dark">
+            Termin anfragen
+          </Link>{' '}
+          können Sie ein Online-Gespräch anfragen. Verarbeitet werden Name, E-Mail-Adresse, Anlass,
+          Nachricht, gewünschter Termin und Zeitzone sowie die freiwilligen Angaben Unternehmen und
+          Link. Ihre IP-Adresse wird kurzzeitig genutzt, um massenhafte Anfragen zu verhindern.
+        </p>
+        <p>
+          Für Terminverwaltung und E-Mail-Benachrichtigungen wird Cal.com eingesetzt, ein Dienst der
+          Cal.com, Inc., 2261 Market Street #4382, San Francisco, CA 94114, USA. Die Angaben werden
+          erst beim Absenden über den Server dieser Website an Cal.com übermittelt; Ihr Browser baut
+          keine direkte Verbindung zu Cal.com auf. Die Verarbeitung erfolgt in den USA. Cal.com ist
+          nach dem EU-US Data Privacy Framework zertifiziert.
+        </p>
+        <p>
+          Wird der Termin bestätigt, entsteht ein Eintrag in meinem Google Kalender mit einem Link zu
+          Google Meet. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4,
+          Irland. Für die Teilnahme am Gespräch gelten die Datenschutzbestimmungen von Google.
+        </p>
+        <p>
+          Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit es um die Anbahnung eines Vertrags
+          geht, ansonsten Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer einfachen
+          Terminabstimmung). Die Daten werden gelöscht, sobald sie für die Anfrage und das Gespräch
+          nicht mehr erforderlich sind. Alternativ können Sie Termine jederzeit per E-Mail vereinbaren.
         </p>
       </LegalSection>
 

@@ -3,7 +3,7 @@
  * Erzeugt nach dem Build die vollständige sitemap.xml und routes.json in `dist/`.
  *
  * Quellen:
- *   - feste Routen (`/`, `/blog`)
+ *   - feste Routen (`/`, `/blog`, `/termin` …)
  *   - alle Blog-Slugs aus `src/content/blog/*.mdx`
  *   - alle Projekt-Slugs aus `../backend/data/projects.json`
  *
@@ -72,6 +72,7 @@ export async function collectSitemapEntries() {
   return [
     { path: '/', lastmod: today },
     { path: '/blog', lastmod: today },
+    { path: '/termin', lastmod: today },
     { path: '/impressum', lastmod: today },
     { path: '/datenschutz', lastmod: today },
     ...(await collectBlogUrls()),

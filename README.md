@@ -31,6 +31,7 @@
 - [Projektstruktur](#projektstruktur)
 - [Build & Prerendering](#build--prerendering)
 - [Deployment](#deployment)
+- [Terminbuchung](#terminbuchung)
 - [API](#api)
 - [KI- und Agenten-Einstiegspunkte](#ki--und-agenten-einstiegspunkte)
 - [CI/CD](#cicd)
@@ -232,6 +233,38 @@ cd ../backend && npx wrangler deploy
 
 ---
 
+## Terminbuchung
+
+Unter `/termin` fragen Besucher ein Online-Gespräch an. Oberfläche und Validierung liegen in diesem Repo, Kalenderabgleich, E-Mails und Meeting-Link übernimmt [Cal.com](https://cal.com):
+
+1. Besucher wählt Anlass, Dauer, Tag und Uhrzeit → `POST /api/booking` → Cal.com legt eine **unbestätigte Anfrage** an.
+2. Beide Seiten bekommen eine E-Mail; die an mich enthält „Bestätigen“ und „Ablehnen“.
+3. Nach der Bestätigung entsteht der Eintrag im Google Kalender, und beide erhalten die Einladung mit Google-Meet-Link.
+
+### Einmalig einrichten
+
+1. Kostenloses Konto auf [cal.com](https://cal.com) anlegen, Sprache und Zeitzone einstellen, Verfügbarkeiten pflegen.
+2. [Google Kalender verbinden](https://app.cal.com/apps/google-calendar) (Voraussetzung für Google Meet).
+3. Unter **Settings → Security** einen API-Key erzeugen und den Termintyp anlegen lassen:
+
+   ```bash
+   cd backend && CALCOM_API_KEY=cal_live_… npm run setup:calcom
+   ```
+
+4. Den ausgegebenen Benutzernamen als `CALCOM_USERNAME` in `backend/wrangler.jsonc` eintragen. Der API-Key wird danach nicht mehr gebraucht und kann gelöscht werden.
+
+Solange `CALCOM_USERNAME` leer ist, antwortet die API mit `503` und `/termin` verweist auf die E-Mail-Adresse. Lokal (`just dev`) kommen die Werte aus `backend/.env`:
+
+```bash
+CALCOM_USERNAME=dein-name
+CALCOM_EVENT_SLUG=terminanfrage
+```
+
+> [!NOTE]
+> Eine andere Plattform (Zoom, Teams, Cal Video) oder eine direkte Buchung ohne Bestätigung lässt sich am Termintyp in Cal.com umstellen, ohne Code-Änderung. Bei einem Wechsel der Plattform die Datenschutzerklärung anpassen.
+
+---
+
 ## API
 
 | Endpoint | Methode | Beschreibung |
@@ -239,8 +272,10 @@ cd ../backend && npx wrangler deploy
 | `/health` | GET | Status der API |
 | `/api/projects` | GET | Projektliste |
 | `/api/tech-stack` | GET | Tech-Stack-Daten |
+| `/api/booking/slots` | GET | Freie Zeiten (`start`, `end`, `timeZone`, `duration`) |
+| `/api/booking` | POST | Terminanfrage anlegen |
 
-API-Antworten werden 5 Minuten gecacht (`stale-while-revalidate` für 24 h) und bringen eigene Security-Header mit. Unbekannte `/api/*`-Pfade liefern `404` als JSON. Fällt die API aus, nutzt das Frontend lokale Fallback-Daten aus `src/lib/api.ts`.
+Projekt- und Tech-Stack-Antworten werden 5 Minuten gecacht (`stale-while-revalidate` für 24 h) und bringen eigene Security-Header mit. Unbekannte `/api/*`-Pfade liefern `404` als JSON. Fällt die API aus, nutzt das Frontend lokale Fallback-Daten aus `src/lib/api.ts`.
 
 <details>
 <summary><b>Beispiel: <code>GET /api/projects</code></b></summary>
@@ -277,7 +312,7 @@ API-Antworten werden 5 Minuten gecacht (`stale-while-revalidate` für 24 h) und 
 
 | Workflow | Trigger | Schritte |
 |---|---|---|
-| [`ci.yml`](.github/workflows/ci.yml) | Push / PR auf `main` | oxlint → Typecheck → Build (inkl. Prerendering) → API-Smoke-Tests |
+| [`ci.yml`](.github/workflows/ci.yml) | Push / PR auf `main` | oxlint → Typecheck → Build (inkl. Prerendering) → Unit- und API-Smoke-Tests |
 | [`cloudflare-deploy.yml`](.github/workflows/cloudflare-deploy.yml) | Push auf `main`, manuell | Build → `wrangler deploy` |
 
 `just test` bildet den CI-Job `test-backend` lokal nach: `/health`, `/api/projects` und `/api/tech-stack` müssen mit HTTP 200 und `"success": true` antworten.
