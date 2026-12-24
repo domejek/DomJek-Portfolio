@@ -8,7 +8,7 @@
   // Terminbuchung über Cal.com. Beides ist öffentlich (cal.com/<username>/<slug>).
   // Solange CALCOM_USERNAME leer ist, verweist /termin auf E-Mail und Telefon.
   "vars": {
-    "CALCOM_USERNAME": "",
+    "CALCOM_USERNAME": "dominik-jeksties-wmepxv",
     "CALCOM_EVENT_SLUG": "terminanfrage"
   },
   "ratelimits": [

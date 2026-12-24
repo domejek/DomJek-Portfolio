@@ -59,11 +59,27 @@ try {
         console.log('✓ Google Meet war bereits verbunden');
     }
 
+    // Meet-Links entstehen nur, wenn der Termin im Google Kalender landet. Das gilt
+    // nur für diesen Termintyp, der Standardkalender des Kontos bleibt unverändert.
+    const { connectedCalendars } = await cal('/calendars');
+    const googleCalendars = connectedCalendars
+        .filter((connection) => connection.integration?.type === 'google_calendar')
+        .flatMap((connection) => connection.calendars ?? [])
+        .filter((calendar) => !calendar.readOnly);
+    const target = googleCalendars.find((calendar) => calendar.primary) ?? googleCalendars[0];
+    if (!target) throw new Error('Kein beschreibbarer Google Kalender gefunden.');
+    const destinationCalendar = { integration: 'google_calendar', externalId: target.externalId };
+
     const query = new URLSearchParams({ username: me.username, eventSlug: SLUG });
     const existing = await cal(`/event-types?${query}`, { version: EVENT_TYPES_VERSION });
 
     if (existing.length > 0) {
-        console.log(`✓ Termintyp „${SLUG}“ existiert bereits – unverändert gelassen`);
+        await cal(`/event-types/${existing[0].id}`, {
+            method: 'PATCH',
+            version: EVENT_TYPES_VERSION,
+            body: { destinationCalendar }
+        });
+        console.log(`✓ Termintyp „${SLUG}“ existiert bereits – nur Zielkalender auf Google gesetzt`);
     } else {
         await cal('/event-types', {
             version: EVENT_TYPES_VERSION,
@@ -77,6 +93,7 @@ try {
                 minimumBookingNotice: 24 * 60,
                 afterEventBuffer: 15,
                 bookingWindow: { type: 'calendarDays', value: 60, rolling: false },
+                destinationCalendar,
                 locations: [{ type: 'integration', integration: 'google-meet' }],
                 // Erst nach Bestätigung entstehen Kalendereintrag und Meeting-Link.
                 confirmationPolicy: { type: 'always', blockUnconfirmedBookingsInBooker: true }
