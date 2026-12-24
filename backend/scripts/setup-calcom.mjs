@@ -20,7 +20,7 @@ const SLUG = process.env.CALCOM_EVENT_SLUG || 'terminanfrage';
 const EVENT_TYPES_VERSION = '2026-06-12';
 const key = process.env.CALCOM_API_KEY;
 
-if (!key || !/^cal_\w+$/.test(key)) {
+if (!key || !/^cal_[\x21-\x7e]+$/.test(key)) {
     console.error(
         key
             ? 'CALCOM_API_KEY ist kein gültiger Key: Er beginnt mit „cal_“ und enthält keine Platzhalter wie „…“.'
