@@ -60,6 +60,9 @@ async function loadApiFixtures() {
     );
   }
 
+  // Freie Termine sind tagesaktuell; der Bereich wird unten ohnehin geleert.
+  fixtures.set('/api/booking/slots', JSON.stringify({ success: true, slots: {} }));
+
   return fixtures;
 }
 
@@ -136,7 +139,11 @@ async function snapshotRoute(browser, baseUrl, route, fixtures) {
 
     // Die Animationen werden nur mit JS aktiviert (siehe main.tsx/index.css).
     // Ohne die Klasse ist das statische HTML auch mit deaktiviertem JS lesbar.
-    await page.evaluate(() => document.documentElement.classList.remove('js'));
+    // Tagesaktuelle Bereiche (Terminkalender) gehören nicht ins statische HTML.
+    await page.evaluate(() => {
+      document.documentElement.classList.remove('js');
+      document.querySelectorAll('[data-prerender-skip]').forEach((element) => element.replaceChildren());
+    });
     const html = await page.content();
 
     return { route, html, title: state.title, h1: state.h1[0] };
