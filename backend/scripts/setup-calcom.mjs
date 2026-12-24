@@ -2,18 +2,30 @@
 /**
  * Legt den Termintyp für /termin einmalig in Cal.com an.
  *
- *   CALCOM_API_KEY=cal_live_… npm run setup:calcom
+ *   npm run setup:calcom
+ *
+ * Liest CALCOM_API_KEY aus der Umgebung oder aus backend/.env.
  *
  * Voraussetzung: Google Kalender ist in Cal.com verbunden (Google Meet hängt
  * daran). Der API-Key wird nur hier gebraucht und kann danach gelöscht werden.
  */
+try {
+    process.loadEnvFile(new URL('../.env', import.meta.url));
+} catch {
+    // Keine .env vorhanden – dann muss der Key in der Umgebung stehen.
+}
+
 const API = 'https://api.cal.com/v2';
 const SLUG = process.env.CALCOM_EVENT_SLUG || 'terminanfrage';
 const EVENT_TYPES_VERSION = '2026-06-12';
 const key = process.env.CALCOM_API_KEY;
 
-if (!key) {
-    console.error('CALCOM_API_KEY fehlt (Cal.com → Settings → Security → API Keys).');
+if (!key || !/^cal_\w+$/.test(key)) {
+    console.error(
+        key
+            ? 'CALCOM_API_KEY ist kein gültiger Key: Er beginnt mit „cal_“ und enthält keine Platzhalter wie „…“.'
+            : 'CALCOM_API_KEY fehlt: in backend/.env eintragen (Cal.com → Settings → Security → API Keys).'
+    );
     process.exit(1);
 }
 
