@@ -128,6 +128,11 @@ test('Buchung: unterscheidet vergebene Zeiten, Fehler und Timeout', async () => 
     mockCal(400, { status: 'error', error: { message: 'User either already has booking at this time or is not available' } });
     assert.equal((await post(valid)).status, 409);
 
+    mockCal(400, { status: 'error', error: { message: 'This email address cannot receive mail. Please use a valid email.' } });
+    const rejected = await post(valid);
+    assert.equal(rejected.status, 400);
+    assert.deepEqual(await rejected.json(), { success: false, error: 'email_undeliverable', fields: ['email'] });
+
     mockCal(500, { status: 'error', error: { message: 'boom' } });
     assert.equal((await post(valid)).status, 502);
 

@@ -25,6 +25,8 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_RANGE_DAYS = 45;
 const EMAIL_PATTERN = /^[^\s@<>"(),;:]+@[^\s@<>"(),;:]+\.[^\s@<>"(),;:]{2,}$/;
 const SLOT_TAKEN_PATTERN = /already has booking|not available|no_available_users|out of bounds|out_of_bounds|booking_conflict|minimum booking notice/i;
+// Cal.com prüft, ob die Adresse Mails empfangen kann.
+const EMAIL_REJECTED_PATTERN = /email address cannot receive|valid email/i;
 
 function getConfig(c) {
     const vars = env(c);
@@ -210,6 +212,9 @@ booking.post(
             if (!result.ok) {
                 const message = String(result.body?.error?.message ?? '');
                 console.error('[booking] create', result.status, message.slice(0, 200));
+                if (EMAIL_REJECTED_PATTERN.test(message)) {
+                    return fail(c, 400, 'email_undeliverable', { fields: ['email'] });
+                }
                 return result.status === 409 || SLOT_TAKEN_PATTERN.test(message)
                     ? fail(c, 409, 'slot_taken')
                     : fail(c, 502, 'upstream_error');
