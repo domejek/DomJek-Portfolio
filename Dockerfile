@@ -25,7 +25,7 @@ WORKDIR /app/backend
 RUN npm ci --omit=dev
 
 WORKDIR /app
-COPY backend/server.js backend/local.js ./backend/
+COPY backend/server.js backend/booking.js backend/local.js ./backend/
 COPY backend/data/ ./backend/data/
 COPY --from=frontend-build /build/frontend/dist/ ./frontend/dist/
 COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf

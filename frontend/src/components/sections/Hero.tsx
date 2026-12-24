@@ -53,14 +53,10 @@ export function Hero() {
               Lebenslauf (PDF)
             </a>
             <Link
-              to="/#contact"
-              onClick={(e: React.MouseEvent) => {
-                e.preventDefault();
-                setTimeout(() => document.getElementById('contact')?.scrollIntoView(), 50);
-              }}
+              to="/termin"
               className="inline-flex items-center gap-2 border-b border-slate-400 py-3 text-base font-medium text-navy no-underline transition-colors hover:border-primary hover:text-primary"
             >
-              Kontakt aufnehmen
+              Termin anfragen
             </Link>
           </div>
 

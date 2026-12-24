@@ -51,7 +51,7 @@ export const legal: LegalInfo = {
     address: 'Kavalleriestraße 2–4, 40213 Düsseldorf',
     url: 'https://www.ldi.nrw.de',
   },
-  updatedAt: 'November 2026',
+  updatedAt: 'Dezember 2026',
 };
 
 /** Anschriftzeilen ohne leere Einträge – leere Zeilen werden nicht gerendert. */

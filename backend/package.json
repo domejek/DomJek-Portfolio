@@ -8,7 +8,9 @@
     "start": "node local.js",
     "dev": "node --watch local.js",
     "dev:worker": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "test": "node --test",
+    "setup:calcom": "node scripts/setup-calcom.mjs"
   },
   "dependencies": {
     "hono": "^4.12.12"
