@@ -245,13 +245,13 @@ Unter `/termin` fragen Besucher ein Online-Gespräch an. Oberfläche und Validie
 
 1. Kostenloses Konto auf [cal.com](https://cal.com) anlegen, Sprache und Zeitzone einstellen, Verfügbarkeiten pflegen.
 2. [Google Kalender verbinden](https://app.cal.com/apps/google-calendar) (Voraussetzung für Google Meet).
-3. Unter **Settings → Security** einen API-Key erzeugen und den Termintyp anlegen lassen:
+3. Unter **Settings → Security** einen API-Key erzeugen, als `CALCOM_API_KEY=…` in `backend/.env` speichern (gitignored) und den Termintyp anlegen lassen:
 
    ```bash
-   cd backend && CALCOM_API_KEY=cal_live_… npm run setup:calcom
+   cd backend && npm run setup:calcom
    ```
 
-4. Den ausgegebenen Benutzernamen als `CALCOM_USERNAME` in `backend/wrangler.jsonc` eintragen. Der API-Key wird danach nicht mehr gebraucht und kann gelöscht werden.
+4. Den ausgegebenen Benutzernamen als `CALCOM_USERNAME` in `backend/wrangler.jsonc` eintragen. Der API-Key wird danach nicht mehr gebraucht und kann aus der `.env` und in Cal.com gelöscht werden.
 
 Solange `CALCOM_USERNAME` leer ist, antwortet die API mit `503` und `/termin` verweist auf die E-Mail-Adresse. Lokal (`just dev`) kommen die Werte aus `backend/.env`:
 
