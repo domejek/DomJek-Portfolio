@@ -21,7 +21,7 @@ Diese Website ist die persönliche Portfolio-Seite von Dominik Jeksties (Softwar
 ## Weitere Seiten
 
 - [Startseite](https://dominikjeksties.de/): Profil, beruflicher Werdegang, Tech Stack, Projekte und FAQ.
-- [Termin anfragen](https://dominikjeksties.de/termin): Online-Gespräch zu Stellenangebot, Projekt oder Event anfragen.
+- [Termin anfragen](https://dominikjeksties.de/termin): Online-Gespräch zu einem frei wählbaren Thema anfragen.
 - [Impressum](https://dominikjeksties.de/impressum)
 - [Datenschutz](https://dominikjeksties.de/datenschutz)
 - [Lebenslauf (PDF)](https://dominikjeksties.de/lebenslauf.pdf)

@@ -1,38 +1,9 @@
-import type { BookingTopic } from '../types';
-
-interface BookingTopicOption {
-  value: BookingTopic;
-  label: string;
-  /** Beschriftung des optionalen Link-Felds. */
-  linkLabel: string;
-  placeholder: string;
-}
-
-export const bookingTopics: BookingTopicOption[] = [
-  {
-    value: 'job',
-    label: 'Stellenangebot',
-    linkLabel: 'Link zur Stellenanzeige',
-    placeholder: 'Um welche Position geht es und warum könnte sie zu mir passen?',
-  },
-  {
-    value: 'project',
-    label: 'Projektanfrage',
-    linkLabel: 'Link zum Projekt',
-    placeholder: 'Worum geht es in dem Projekt und wobei kann ich unterstützen?',
-  },
-  {
-    value: 'event',
-    label: 'Event / Vortrag',
-    linkLabel: 'Link zum Event',
-    placeholder: 'Um welches Event geht es, wann und wo findet es statt?',
-  },
-  {
-    value: 'other',
-    label: 'Sonstiges',
-    linkLabel: 'Link mit weiteren Infos',
-    placeholder: 'Worüber möchten Sie sprechen?',
-  },
+/** Vorschläge für den Anlass – das Feld bleibt frei beschreibbar. */
+export const bookingTopicSuggestions = [
+  'Kennenlernen',
+  'Technischer Austausch',
+  'Zusammenarbeit',
+  'Event / Vortrag',
 ];
 
 /** Muss zu `DURATIONS` in backend/booking.js und zum Termintyp in Cal.com passen. */

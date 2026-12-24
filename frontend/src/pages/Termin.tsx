@@ -6,7 +6,7 @@ export function Termin() {
   usePageMeta({
     title: 'Termin anfragen – Dominik Jeksties',
     description:
-      'Online-Termin mit Dominik Jeksties anfragen: Stellenangebot, Projekt oder Event. Tag und Uhrzeit wählen, der Meeting-Link kommt per E-Mail.',
+      'Online-Termin mit Dominik Jeksties anfragen: Kennenlernen, technischer Austausch oder ein anderes Thema. Tag und Uhrzeit wählen, der Meeting-Link kommt per E-Mail.',
     path: '/termin',
   });
 
@@ -18,8 +18,8 @@ export function Termin() {
             Termin anfragen
           </h1>
           <p className="mb-8 max-w-[620px] text-lg leading-relaxed text-gray">
-            Sie haben eine spannende Stelle, ein Projekt oder ein Event? Wählen Sie Tag und Uhrzeit für
-            ein Online-Gespräch. Nach meiner Bestätigung erhalten Sie den Meeting-Link per E-Mail.
+            Ob Kennenlernen, technischer Austausch oder ein ganz anderes Thema: Wählen Sie Tag und
+            Uhrzeit für ein Online-Gespräch. Nach meiner Bestätigung erhalten Sie den Meeting-Link per E-Mail.
           </p>
           {/* Inhalt hängt vom aktuellen Datum ab und wird beim Prerendern ausgelassen. */}
           <div data-prerender-skip className="min-h-[600px]">

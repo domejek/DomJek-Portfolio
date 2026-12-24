@@ -4,10 +4,10 @@ import {
   bookingDurations,
   bookingErrorMessages,
   bookingFallbackError,
-  bookingTopics,
+  bookingTopicSuggestions,
 } from '../../data/booking';
 import { BookingError, createBooking } from '../../lib/booking';
-import type { BookingResult, BookingTopic } from '../../types';
+import type { BookingResult } from '../../types';
 import { Icon } from '../ui/Icons';
 import { SlotPicker } from './SlotPicker';
 
@@ -30,7 +30,7 @@ const chipClass =
   'inline-flex cursor-pointer items-center rounded-md border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-navy transition-colors hover:border-primary has-checked:border-primary has-checked:bg-primary has-checked:text-white has-focus-visible:outline has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary';
 
 export function BookingForm() {
-  const [topic, setTopic] = useState<BookingTopic>('job');
+  const [topic, setTopic] = useState('');
   const [duration, setDuration] = useState(30);
   const [start, setStart] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
@@ -40,7 +40,6 @@ export function BookingForm() {
   const successRef = useRef<HTMLDivElement>(null);
 
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const topicOption = bookingTopics.find((option) => option.value === topic) ?? bookingTopics[0];
 
   useEffect(() => {
     if (result) successRef.current?.focus();
@@ -69,7 +68,6 @@ export function BookingForm() {
           name: text('name'),
           email: text('email'),
           company: text('company'),
-          link: text('link'),
           message: text('message'),
           website: text('website'),
         }),
@@ -123,19 +121,28 @@ export function BookingForm() {
       <div className="grid gap-8 md:grid-cols-[1fr_240px]">
         <fieldset>
           <legend className={legendClass}>Worum geht es?</legend>
-          <div className="flex flex-wrap gap-2">
-            {bookingTopics.map((option) => (
-              <label key={option.value} className={chipClass}>
-                <input
-                  type="radio"
-                  name="topic"
-                  value={option.value}
-                  checked={topic === option.value}
-                  onChange={() => setTopic(option.value)}
-                  className="sr-only"
-                />
-                {option.label}
-              </label>
+          <input
+            name="topic"
+            aria-label="Anlass"
+            value={topic}
+            onChange={(event) => setTopic(event.target.value)}
+            placeholder="Anlass frei eingeben oder auswählen"
+            required
+            minLength={3}
+            maxLength={100}
+            aria-invalid={invalid('topic')}
+            className={inputClass}
+          />
+          <div className="mt-3 flex flex-wrap gap-2">
+            {bookingTopicSuggestions.map((suggestion) => (
+              <button
+                key={suggestion}
+                type="button"
+                onClick={() => setTopic(suggestion)}
+                className="cursor-pointer rounded-md bg-light px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-white"
+              >
+                {suggestion}
+              </button>
             ))}
           </div>
         </fieldset>
@@ -210,7 +217,7 @@ export function BookingForm() {
               className={inputClass}
             />
           </div>
-          <div>
+          <div className="md:col-span-2">
             <label htmlFor="booking-company" className={labelClass}>
               Unternehmen <span className="font-normal text-gray">(optional)</span>
             </label>
@@ -223,32 +230,16 @@ export function BookingForm() {
               className={inputClass}
             />
           </div>
-          <div>
-            <label htmlFor="booking-link" className={labelClass}>
-              {topicOption.linkLabel} <span className="font-normal text-gray">(optional)</span>
-            </label>
-            <input
-              id="booking-link"
-              name="link"
-              type="url"
-              placeholder="https://"
-              maxLength={500}
-              aria-invalid={invalid('link')}
-              className={inputClass}
-            />
-          </div>
           <div className="md:col-span-2">
             <label htmlFor="booking-message" className={labelClass}>
-              Nachricht
+              Nachricht <span className="font-normal text-gray">(optional)</span>
             </label>
             <textarea
               id="booking-message"
               name="message"
               rows={5}
-              required
-              minLength={10}
               maxLength={2000}
-              placeholder={topicOption.placeholder}
+              placeholder="Was sollte ich vorab wissen?"
               aria-invalid={invalid('message')}
               className={inputClass}
             />

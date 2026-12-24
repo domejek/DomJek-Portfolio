@@ -106,20 +106,18 @@ export interface ProjectsResponse {
   count: number;
 }
 
-export type BookingTopic = 'job' | 'project' | 'event' | 'other';
-
 /** Freie Startzeiten (UTC-ISO) je Kalendertag (`YYYY-MM-DD`) in der Zeitzone des Besuchers. */
 export type SlotsByDate = Record<string, string[]>;
 
 export interface BookingRequest {
-  topic: BookingTopic;
+  /** Frei formulierter Anlass. */
+  topic: string;
   duration: number;
   start: string;
   timeZone: string;
   name: string;
   email: string;
   company: string;
-  link: string;
   message: string;
   /** Honeypot – bleibt bei echten Besuchern leer. */
   website: string;

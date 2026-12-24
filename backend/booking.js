@@ -21,13 +21,6 @@ const SLOTS_API_VERSION = '2024-09-04';
 const BOOKINGS_API_VERSION = '2026-02-25';
 
 const DURATIONS = [15, 30, 60];
-const TOPICS = {
-    job: 'Stellenangebot',
-    project: 'Projektanfrage',
-    event: 'Event / Vortrag',
-    other: 'Sonstiges'
-};
-
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_RANGE_DAYS = 45;
 const EMAIL_PATTERN = /^[^\s@<>"(),;:]+@[^\s@<>"(),;:]+\.[^\s@<>"(),;:]{2,}$/;
@@ -84,48 +77,37 @@ function singleLine(value) {
     return typeof value === 'string' ? value.replace(/[\p{Cc}\s]+/gu, ' ').trim() : '';
 }
 
-function isHttpUrl(value) {
-    try {
-        return ['http:', 'https:'].includes(new URL(value).protocol);
-    } catch {
-        return false;
-    }
-}
-
 export function validateBooking(input) {
     const data = input && typeof input === 'object' ? input : {};
     const booking = {
-        topic: data.topic,
+        topic: singleLine(data.topic),
         duration: data.duration,
         start: parseInstant(data.start),
         timeZone: data.timeZone,
         name: singleLine(data.name),
         email: singleLine(data.email),
         company: singleLine(data.company),
-        link: singleLine(data.link),
         message: typeof data.message === 'string' ? data.message.trim() : ''
     };
 
     const invalid = [];
-    if (!Object.hasOwn(TOPICS, String(booking.topic))) invalid.push('topic');
+    if (booking.topic.length < 3 || booking.topic.length > 100) invalid.push('topic');
     if (!DURATIONS.includes(booking.duration)) invalid.push('duration');
     if (!booking.start || booking.start.getTime() <= Date.now()) invalid.push('start');
     if (!isTimeZone(booking.timeZone)) invalid.push('timeZone');
     if (booking.name.length < 2 || booking.name.length > 100) invalid.push('name');
     if (booking.email.length > 254 || !EMAIL_PATTERN.test(booking.email)) invalid.push('email');
     if (booking.company.length > 120) invalid.push('company');
-    if (booking.link && (booking.link.length > 500 || !isHttpUrl(booking.link))) invalid.push('link');
-    if (booking.message.length < 10 || booking.message.length > 2000) invalid.push('message');
+    if (booking.message.length > 2000) invalid.push('message');
 
     return { booking, invalid };
 }
 
 /** Alles in das Standardfeld „notes": erscheint in Mail und Kalendereintrag. */
-function buildNotes({ topic, company, link, message }) {
-    const facts = [`Anlass: ${TOPICS[topic]}`];
+function buildNotes({ topic, company, message }) {
+    const facts = [`Anlass: ${topic}`];
     if (company) facts.push(`Unternehmen / Organisation: ${company}`);
-    if (link) facts.push(`Link: ${link}`);
-    return `${facts.join('\n')}\n\n${message}`;
+    return [facts.join('\n'), message].filter(Boolean).join('\n\n');
 }
 
 export const booking = new Hono();
