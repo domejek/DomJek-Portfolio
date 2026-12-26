@@ -28,6 +28,7 @@
       "!/assets/*",
       "!/images/*",
       "!/favicon.svg",
+      "!/theme.js",
       "!/lebenslauf.pdf",
       "!/llms.txt",
       "!/.well-known/*",

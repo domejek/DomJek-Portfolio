@@ -3,17 +3,19 @@ export const meta = {
   title: 'Energiemarkt-Daten mit Python & Plotly visualisieren',
   category: 'Python · Datenvisualisierung',
   excerpt:
-    'Wie ich aFFR- und FCR-Werte des deutschen Energiemarkts mit Python, Pandas und Plotly automatisiert abfrage und visualisiere – inklusive Selenium-Automatisierung und Live-Dashboards.',
+    'Wie ich aFRR- und FCR-Werte des deutschen Energiemarkts mit Python, Pandas und Plotly automatisiert abfrage und visualisiere – inklusive Selenium-Automatisierung und Live-Dashboards.',
   date: 'Mai 2026',
   readTime: '5 Min. Lesezeit',
   tags: ['Python', 'Pandas', 'Plotly', 'Selenium'],
 }
 
-Der deutsche Energiemarkt produziert täglich eine Vielzahl an Daten – von Regelenergiepreisen bis zu Netzfrequenzverläufen. In diesem Tutorial zeige ich, wie ich die aFFR (automatic Frequency Restoration Reserve) und FCR (Frequency Containment Reserve) Werte automatisiert abfrage und mit Python, Pandas und Plotly visualisiere.
+*Hinweis: Der Artikel beschreibt die erste Fassung des Projekts. Heute besteht es aus einer Angular-Oberfläche und einem FastAPI-Backend.*
+
+Der deutsche Energiemarkt produziert täglich eine Vielzahl an Daten – von Regelenergiepreisen bis zu Netzfrequenzverläufen. In diesem Tutorial zeige ich, wie ich die aFRR (automatic Frequency Restoration Reserve) und FCR (Frequency Containment Reserve) Werte automatisiert abfrage und mit Python, Pandas und Plotly visualisiere.
 
 ## Das Projekt im Überblick
 
-Das Repository [DomJek-Energiemarktdarstellung](https://github.com/domejek/DomJek-Energiemarktdarstellung) ist ein Python-Skript, das die aktuellen aFFR- und FCR-Werte des deutschen Energiemarkts von öffentlichen Quellen abruft und in aussagekräftige Diagramme verwandelt. Die Herausforderung: Die Daten liegen oft als unstrukturierte HTML-Tabellen vor und müssen erst geparst werden.
+Das Repository [DomJek-Energiemarktdarstellung](https://github.com/domejek/DomJek-Energiemarktdarstellung) ist ein Python-Skript, das die aktuellen aFRR- und FCR-Werte des deutschen Energiemarkts von öffentlichen Quellen abruft und in aussagekräftige Diagramme verwandelt. Die Herausforderung: Die Daten liegen oft als unstrukturierte HTML-Tabellen vor und müssen erst geparst werden.
 
 ## Technischer Stack
 
@@ -59,7 +61,7 @@ def clean_data(df):
     df['Datum'] = pd.to_datetime(df['Datum'], format='%d.%m.%Y')
 
     # Numerische Spalten bereinigen
-    for col in ['aFFR (MW)', 'FCR (MW)', 'Preis (EUR/MW)']:
+    for col in ['aFRR (MW)', 'FCR (MW)', 'Preis (EUR/MW)']:
         df[col] = df[col].str.replace('.', '')\
                          .str.replace(',', '.')\
                          .astype(float)
@@ -81,13 +83,13 @@ from plotly.subplots import make_subplots
 def create_dashboard(df):
     fig = make_subplots(
         rows=2, cols=1,
-        subplot_titles=('aFFR & FCR Verlauf', 'Preisentwicklung'),
+        subplot_titles=('aFRR & FCR Verlauf', 'Preisentwicklung'),
         shared_xaxes=True
     )
 
     fig.add_trace(
-        go.Scatter(x=df['Datum'], y=df['aFFR (MW)'],
-                   name='aFFR', line=dict(color='#3b82f6')),
+        go.Scatter(x=df['Datum'], y=df['aFRR (MW)'],
+                   name='aFRR', line=dict(color='#3b82f6')),
         row=1, col=1
     )
 
@@ -130,4 +132,4 @@ Das fertige Dashboard zeigt auf einen Blick die Entwicklung der Regelenergie-Mä
 **Repository:** [github.com/domejek/DomJek-Energiemarktdarstellung](https://github.com/domejek/DomJek-Energiemarktdarstellung)
 </div>
 
-*Du arbeitest an einem ähnlichen Projekt oder suchst Unterstützung bei Monitoring-Infrastruktur? Kontaktiere mich gerne.*
+*Sie arbeiten an einem ähnlichen Projekt oder suchen Unterstützung bei Monitoring-Infrastruktur? Kontaktieren Sie mich gerne.*

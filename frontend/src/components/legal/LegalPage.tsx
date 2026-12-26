@@ -8,13 +8,13 @@ interface LegalPageProps {
 
 export function LegalPage({ title, updatedAt, children }: LegalPageProps) {
   return (
-    <div className="container py-12">
-      <div className="mx-auto max-w-[720px]">
-        <h1 className="mb-2 font-display text-3xl font-semibold leading-tight text-navy md:text-4xl">
+    <div className="wrap py-12 md:py-16">
+      <div className="mx-auto max-w-[640px]">
+        <h1 className="page-title mb-2">
           {title}
         </h1>
-        <p className="mb-10 text-sm text-gray">Stand: {updatedAt}</p>
-        <div className="space-y-10 text-slate">{children}</div>
+        <p className="mb-10 text-[15px] text-muted">Stand: {updatedAt}</p>
+        <div className="space-y-10">{children}</div>
       </div>
     </div>
   );
@@ -28,8 +28,8 @@ interface LegalSectionProps {
 export function LegalSection({ title, children }: LegalSectionProps) {
   return (
     <section>
-      <h2 className="mb-3 font-display text-xl font-semibold text-navy">{title}</h2>
-      <div className="space-y-3 leading-relaxed">{children}</div>
+      <h2 className="mb-2 text-[21px]">{title}</h2>
+      <div className="space-y-3">{children}</div>
     </section>
   );
 }

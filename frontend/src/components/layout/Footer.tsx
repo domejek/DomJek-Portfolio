@@ -3,32 +3,23 @@ import { personal } from '../../data/personal';
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-lighter py-8 text-center text-gray">
-      <div className="container">
-        <p>
-          &copy; {new Date().getFullYear()} {personal.name} – Softwareentwickler &middot;{' '}
-          <a
-            href={personal.resumePdf}
-            download
-            className="text-gray no-underline transition-colors hover:text-primary"
-          >
-            Lebenslauf als PDF
-          </a>
-        </p>
-        <p className="mt-2 text-sm">
-          <Link to="/impressum" className="text-gray no-underline transition-colors hover:text-primary">
-            Impressum
-          </Link>
-          <span className="mx-2" aria-hidden="true">
-            &middot;
-          </span>
-          <Link
-            to="/datenschutz"
-            className="text-gray no-underline transition-colors hover:text-primary"
-          >
-            Datenschutz
-          </Link>
-        </p>
+    <footer>
+      <div className="wrap flex flex-wrap justify-center gap-[26px] py-7 text-[15px]">
+        <a href={personal.githubUrl} target="_blank" rel="noopener nofollow" className="link">
+          GitHub
+        </a>
+        <a href={personal.linkedinUrl} target="_blank" rel="noopener nofollow" className="link">
+          LinkedIn
+        </a>
+        <a href={personal.resumePdf} download className="link">
+          Lebenslauf als PDF
+        </a>
+        <Link to="/impressum" className="link">
+          Impressum
+        </Link>
+        <Link to="/datenschutz" className="link">
+          Datenschutz
+        </Link>
       </div>
     </footer>
   );

@@ -1,114 +1,101 @@
-import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { fetchProjects } from '../../lib/api';
-import { getBlogPost } from '../../data/blog';
+import { projectImages } from '../../data/projectImages';
 import { usePageMeta } from '../../hooks/usePageMeta';
+import { useProjects } from '../../hooks/useProjects';
+import { findProject, findProjectArticle, projectTitle } from '../../lib/projects';
 import { truncate } from '../../lib/seo';
-import type { Project } from '../../types';
-import { Icon } from '../ui/Icons';
 import { TechTags } from '../ui/TechTags';
+
+const headingClass = 'mt-9 mb-2 text-[23px]';
 
 export function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
-  const [loaded, setLoaded] = useState<{ slug?: string; project: Project | null }>({ project: null });
-
-  // Solange die Antwort für den aktuellen Slug fehlt, gilt das Projekt als nicht geladen.
-  const resolved = loaded.slug === slug;
-  const project = resolved ? loaded.project : null;
-
-  useEffect(() => {
-    let cancelled = false;
-
-    fetchProjects()
-      .then((res) => {
-        if (cancelled) return;
-        const found = res.projects.find((p) => p.slug === slug || p.name === slug);
-        setLoaded({ slug, project: found ?? null });
-      })
-      .catch(() => {
-        if (!cancelled) setLoaded({ slug, project: null });
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [slug]);
+  const { projects, isSettled } = useProjects();
+  const project = findProject(projects, slug);
 
   usePageMeta({
-    title: project ? `${project.name} – Dominik Jeksties` : 'Projekt nicht gefunden – Dominik Jeksties',
+    title: project ? `${projectTitle(project)} – Dominik Jeksties` : 'Projekt nicht gefunden – Dominik Jeksties',
     description: project
       ? truncate(project.description)
       : 'Das gesuchte Projekt existiert nicht oder wurde verschoben.',
     path: `/projekte/${project?.slug ?? slug ?? ''}`,
-    noindex: resolved && !project,
+    noindex: isSettled && !project,
   });
 
-  const relatedPost = slug ? getBlogPost(slug === 'energiemarktdarstellung' ? 'energiemarkt-visualisierung-python-plotly' : '') : undefined;
+  const relatedPost = findProjectArticle(slug);
 
   if (!project) {
     return (
-      <div className="container py-20 text-center">
-        <h1 className="mb-4 font-display text-3xl font-semibold text-navy">Projekt nicht gefunden</h1>
-        <Link to="/#projects" className="font-semibold text-primary no-underline hover:text-primary-dark">
+      <div className="wrap section text-center">
+        <h1 className="page-title mb-4">Projekt nicht gefunden</h1>
+        <Link to="/#projects" className="link font-semibold">
           Zurück zu den Projekten
         </Link>
       </div>
     );
   }
 
+  const image = project.image && projectImages[project.image];
+  const columnClass = `mx-auto ${image ? 'max-w-[900px]' : 'max-w-[720px]'}`;
+
   return (
     <div>
-      <section className="bg-light py-12">
-        <div className="container mx-auto max-w-[720px]">
-          <Link
-            to="/#projects"
-            className="mb-6 inline-block text-[0.95rem] font-medium text-gray no-underline hover:text-primary-light"
-          >
-            &larr; Zurück zu den Projekten
-          </Link>
-          <h1 className="mb-4 font-display text-3xl font-semibold text-navy md:text-4xl">{project.name}</h1>
-          <TechTags tags={project.technologies} />
+      <header className="bg-tint py-12 md:py-16">
+        <div className="wrap">
+          <div className={columnClass}>
+            <Link to="/#projects" className="link mb-5 inline-block text-base">
+              &larr; Zurück zu den Projekten
+            </Link>
+            <h1 className="page-title">{projectTitle(project)}</h1>
+            {image && (
+              <img
+                src={image.src}
+                alt={image.alt}
+                width={1200}
+                height={750}
+                className="mt-7 rounded-lg border border-line"
+              />
+            )}
+          </div>
         </div>
-      </section>
+      </header>
 
-      <section className="container py-8">
-        <div className="mx-auto max-w-[720px]">
-          <h2 className="mb-4 mt-8 text-2xl font-bold text-navy">Über das Projekt</h2>
-          <p className="mb-6 leading-relaxed text-slate">{project.description}</p>
+      <div className="wrap pb-16 md:pb-20">
+        <div className={columnClass}>
+          <h2 className={headingClass}>Über das Projekt</h2>
+          <p className="max-w-[640px]">{project.description}</p>
 
-          <h2 className="mb-4 mt-8 text-2xl font-bold text-navy">Technische Details</h2>
-          <ul className="mb-6 ml-6 list-disc leading-relaxed text-slate">
-            {project.technologies.map((tech) => (
-              <li key={tech} className="mb-2">{tech}</li>
-            ))}
-          </ul>
+          <h2 className={headingClass}>Technologien</h2>
+          <TechTags tags={project.technologies} />
 
-          <h2 className="mb-4 mt-8 text-2xl font-bold text-navy">Link</h2>
-          <p className="mb-6">
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener nofollow"
-              className="group inline-flex items-center gap-2 font-semibold text-primary no-underline hover:text-primary-dark"
-            >
-              <Icon name="github" width={16} height={16} />
-              {project.github.replace('https://', '')}
-              <Icon name="chevron-right" width={16} height={16} className="transition-transform group-hover:translate-x-1" />
-            </a>
-          </p>
-
-          {relatedPost && (
+          {(project.github || relatedPost) && (
             <>
-              <h2 className="mb-4 mt-8 text-2xl font-bold text-navy">Zum Blog-Beitrag</h2>
-              <p>
-                <Link to={`/blog/${relatedPost.meta.slug}`} className="font-medium text-primary no-underline hover:text-primary-dark">
-                  {relatedPost.meta.title}
-                </Link>
-              </p>
+              <h2 className={headingClass}>Weiterführend</h2>
+              {project.github && (
+                <p className="mb-2">
+                  Quellcode auf GitHub:{' '}
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener nofollow"
+                    className="link wrap-anywhere"
+                  >
+                    {project.github.replace('https://', '')}
+                  </a>
+                </p>
+              )}
+              {relatedPost && (
+                <p>
+                  Blogartikel:{' '}
+                  <Link to={`/blog/${relatedPost.slug}`} className="link">
+                    {relatedPost.title}
+                  </Link>
+                </p>
+              )}
             </>
           )}
         </div>
-      </section>
+      </div>
     </div>
   );
 }

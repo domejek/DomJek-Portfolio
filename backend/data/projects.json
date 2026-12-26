@@ -2,29 +2,68 @@
     {
         "name": "DomJek-Portfolio",
         "slug": "domjek-portfolio",
-        "description": "Diese Portfolio-Webseite läuft als dockerisierte Microservices mit einem React/Nginx-Frontend und einer Node.js-API. Demonstriert Container-Deployment und moderne DevOps-Praktiken.",
-        "technologies": ["JavaScript", "React", "Node.js", "Docker", "Nginx", "Cloudflare Workers"],
+        "description": "Diese Website: ein vorgerendertes React-Frontend und eine API mit Hono, beides ausgeliefert über Cloudflare Workers.",
+        "technologies": ["React", "TypeScript", "Tailwind CSS", "Hono", "Cloudflare Workers"],
         "github": "https://github.com/domejek/DomJek-Portfolio"
     },
     {
         "name": "Absences Grafana Kimai",
         "slug": "absences-grafana-kimai",
+        "title": "Kimai in Grafana",
+        "summary": "Zeigt Abwesenheiten aus der Zeiterfassung als Übersicht fürs Team.",
         "description": "Visualisierung der Abwesenheiten aller Benutzer mit Wochenenden, Krankheiten, Urlaub und Feiertagen aus dem Zeiterfassungstool Kimai.",
         "technologies": ["PHP", "Grafana", "Kimai", "API"],
-        "github": "https://github.com/domejek/Absences_Grafana_Kimai"
+        "github": "https://github.com/domejek/Absences_Grafana_Kimai",
+        "homeRank": 4
     },
     {
         "name": "DomJek-LaravelREST",
         "slug": "domjek-laravelrest",
-        "description": "RESTful API mit Laravel. Vollständiges CRUD mit Authentifizierung und API-Ressourcen.",
+        "title": "Aufgaben-API",
+        "summary": "Aufgabenverwaltung mit Rollen und einer Abfrage überfälliger Aufgaben, abgesichert mit über 100 automatisierten Tests.",
+        "description": "REST-API mit Laravel, um Projekte und Aufgaben anzulegen, zu ändern und zu löschen. Nutzer sehen nur ihre eigenen Aufgaben, Administratoren alle. Die Anmeldung läuft über Laravel Sanctum.",
         "technologies": ["PHP", "Laravel", "REST API", "MySQL"],
-        "github": "https://github.com/domejek/DomJek-LaravelREST"
+        "github": "https://github.com/domejek/DomJek-LaravelREST",
+        "homeRank": 5
     },
     {
         "name": "DomJek-Energiemarktdarstellung",
         "slug": "energiemarktdarstellung",
-        "description": "Abfrage und Darstellung der aFFR & FCR Werte vom deutschen Energiemarkt. Echtzeitdaten und Visualisierung mit Python, Pandas und Plotly.",
-        "technologies": ["Python", "Pandas", "Selenium", "Plotly", "Matplotlib"],
-        "github": "https://github.com/domejek/DomJek-Energiemarktdarstellung"
+        "title": "Regelenergiemarkt",
+        "summary": "Lädt Ausschreibungsdaten von regelleistung.net und zeigt, wie viel Regelenergie für das deutsche Stromnetz ausgeschrieben wird.",
+        "description": "Abfrage und Darstellung der aFRR- und FCR-Ausschreibungen in Deutschland. Die Anwendung lädt die Daten von regelleistung.net und zeigt Mengen und Verläufe in Diagrammen.",
+        "technologies": ["Angular", "FastAPI", "Python", "Plotly"],
+        "github": "https://github.com/domejek/DomJek-Energiemarktdarstellung",
+        "image": "energie",
+        "homeRank": 1
+    },
+    {
+        "name": "Raumbuchung",
+        "description": "Räume suchen, als Favorit merken und buchen, auch als Serie. Die Anmeldung läuft per PIN.",
+        "technologies": ["React", "TypeScript", "Laravel"],
+        "github": "https://github.com/domejek/DomJek-Buchungssytem",
+        "image": "buchung",
+        "homeRank": 2
+    },
+    {
+        "name": "Praxis-Auslastung",
+        "description": "Programmierprojekt, nicht im Einsatz: Wochenübersicht für eine erfundene Arztpraxis mit Auslastung, versäumten Terminen und Behandlungen.",
+        "technologies": ["Angular", "TypeScript"],
+        "image": "praxis",
+        "homeRank": 3
+    },
+    {
+        "name": "Click & Collect",
+        "description": "Shopware-Plugin, mit dem Kunden im Checkout ein Abholfenster wählen.",
+        "technologies": ["PHP", "Shopware"],
+        "github": "https://github.com/domejek/DomJek-ShopwarePluginLearn",
+        "homeRank": 6
+    },
+    {
+        "name": "Quarkus-Rechner",
+        "description": "Java-Dienst, der alle zehn Sekunden Zufallswerte abruft, Mittelwert und Abweichungen berechnet und in InfluxDB speichert.",
+        "technologies": ["Java", "Quarkus", "InfluxDB", "Docker"],
+        "github": "https://github.com/domejek/DomJek-QuarkusCalculator",
+        "homeRank": 7
     }
 ]

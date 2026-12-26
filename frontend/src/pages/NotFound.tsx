@@ -12,15 +12,10 @@ export function NotFound() {
   });
 
   return (
-    <div className="container py-20 text-center">
-      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">404</p>
-      <h1 className="mb-4 font-display text-3xl font-semibold text-navy md:text-4xl">
-        Seite nicht gefunden
-      </h1>
-      <p className="mb-6 text-gray">
-        Die aufgerufene Seite existiert nicht oder wurde verschoben.
-      </p>
-      <Link to="/" className="font-semibold text-primary no-underline hover:text-primary-dark">
+    <div className="wrap section text-center">
+      <h1 className="page-title mb-4">Seite nicht gefunden</h1>
+      <p className="mb-7">Die aufgerufene Seite existiert nicht oder wurde verschoben.</p>
+      <Link to="/" className="btn">
         Zur Startseite
       </Link>
     </div>

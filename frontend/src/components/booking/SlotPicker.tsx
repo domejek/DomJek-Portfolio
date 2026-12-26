@@ -86,7 +86,7 @@ export function SlotPicker({ duration, timeZone, selected, onSelect, reloadKey }
   };
 
   const navButtonClass =
-    'flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-slate-200 bg-white text-navy transition-colors hover:border-primary hover:text-primary disabled:cursor-default disabled:opacity-35 disabled:hover:border-slate-200 disabled:hover:text-navy';
+    'flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-field bg-page text-heading hover:border-primary hover:text-primary disabled:cursor-default disabled:opacity-35 disabled:hover:border-field disabled:hover:text-heading';
 
   return (
     <div className="grid gap-8 md:grid-cols-[1fr_240px]" aria-busy={isLoading}>
@@ -101,7 +101,7 @@ export function SlotPicker({ duration, timeZone, selected, onSelect, reloadKey }
           >
             <Icon name="chevron-right" width={16} height={16} className="rotate-180" />
           </button>
-          <p className="font-display text-lg font-semibold text-navy" aria-live="polite">
+          <p className="text-lg font-semibold text-heading" aria-live="polite">
             {monthFormat.format(monthStart)}
           </p>
           <button
@@ -115,7 +115,7 @@ export function SlotPicker({ duration, timeZone, selected, onSelect, reloadKey }
           </button>
         </div>
 
-        <div className="mb-1 grid grid-cols-7 gap-1 text-center text-xs font-semibold text-gray" aria-hidden="true">
+        <div className="mb-1 grid grid-cols-7 gap-1 text-center text-sm font-semibold text-muted" aria-hidden="true">
           {WEEKDAYS.map((weekday) => (
             <span key={weekday} className="py-1">
               {weekday}
@@ -123,7 +123,7 @@ export function SlotPicker({ duration, timeZone, selected, onSelect, reloadKey }
           ))}
         </div>
 
-        <div className={`grid grid-cols-7 gap-1 transition-opacity ${isLoading ? 'opacity-50' : ''}`}>
+        <div className={`grid grid-cols-7 gap-1 ${isLoading ? 'opacity-50' : ''}`}>
           {Array.from({ length: daysInMonth }, (_, index) => {
             const date = new Date(monthStart.getFullYear(), monthStart.getMonth(), index + 1);
             const dateKey = toDateKey(date);
@@ -141,12 +141,12 @@ export function SlotPicker({ duration, timeZone, selected, onSelect, reloadKey }
                   setSelectedDate(dateKey);
                   onSelect(null);
                 }}
-                className={`h-11 rounded-md text-sm transition-colors ${
+                className={`h-11 rounded-md text-[15px] ${
                   isSelected
-                    ? 'bg-primary font-semibold text-white'
+                    ? 'bg-primary font-semibold text-on-primary'
                     : isAvailable
-                      ? 'cursor-pointer bg-light font-semibold text-primary hover:bg-primary hover:text-white'
-                      : 'text-gray-light'
+                      ? 'cursor-pointer bg-tint font-semibold text-primary hover:bg-primary hover:text-on-primary'
+                      : 'text-muted opacity-60'
                 }`}
               >
                 {index + 1}
@@ -157,17 +157,17 @@ export function SlotPicker({ duration, timeZone, selected, onSelect, reloadKey }
       </div>
 
       <div className="min-h-[160px]">
-        <p className="mb-1 font-semibold text-navy">
+        <p className="mb-1 font-semibold text-heading">
           {selectedDate ? dayFormat.format(new Date(`${selectedDate}T12:00:00`)) : 'Uhrzeit'}
         </p>
-        <p className="mb-4 text-xs text-gray">Zeitzone: {timeZone.replace(/_/g, ' ')}</p>
+        <p className="mb-4 text-sm text-muted">Zeitzone: {timeZone.replace(/_/g, ' ')}</p>
 
-        <div role="status" className="text-sm leading-relaxed text-gray">
+        <div role="status" className="text-[15px] text-muted">
           {isLoading && 'Freie Termine werden geladen …'}
           {hasFailed && (
             <>
               Die freien Termine sind gerade nicht abrufbar. Schreiben Sie mir gerne an{' '}
-              <a href={`mailto:${personal.email}`} className="text-primary underline underline-offset-2">
+              <a href={`mailto:${personal.email}`} className="link">
                 {personal.email}
               </a>
               .
@@ -178,17 +178,17 @@ export function SlotPicker({ duration, timeZone, selected, onSelect, reloadKey }
         </div>
 
         {times.length > 0 && (
-          <div className="grid max-h-[290px] grid-cols-3 gap-2 overflow-y-auto pr-1 md:grid-cols-2">
+          <div className="grid grid-cols-3 gap-2">
             {times.map((start) => (
               <button
                 key={start}
                 type="button"
                 aria-pressed={start === selected}
                 onClick={() => onSelect(start)}
-                className={`h-11 cursor-pointer rounded-md border text-sm font-semibold transition-colors ${
+                className={`h-11 cursor-pointer rounded-md border text-[15px] font-semibold ${
                   start === selected
-                    ? 'border-primary bg-primary text-white'
-                    : 'border-slate-200 bg-white text-navy hover:border-primary hover:text-primary'
+                    ? 'border-primary bg-primary text-on-primary'
+                    : 'border-field bg-page text-heading hover:border-primary hover:text-primary'
                 }`}
               >
                 {timeFormat.format(new Date(start))}

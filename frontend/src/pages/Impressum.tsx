@@ -24,7 +24,7 @@ export function Impressum() {
         </p>
         <p>
           E-Mail:{' '}
-          <a href={`mailto:${legal.email}`} className="text-primary underline underline-offset-2 hover:text-primary-dark">
+          <a href={`mailto:${legal.email}`} className="link">
             {legal.email}
           </a>
           {legal.phone.length > 0 && (
@@ -33,7 +33,7 @@ export function Impressum() {
               Telefon:{' '}
               <a
                 href={legal.phoneHref || `tel:${legal.phone.replace(/[^+\d]/g, '')}`}
-                className="text-primary underline underline-offset-2 hover:text-primary-dark"
+                className="link"
               >
                 {legal.phone}
               </a>

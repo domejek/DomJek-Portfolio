@@ -22,12 +22,10 @@ const dateTimeFormat = new Intl.DateTimeFormat('de-DE', {
 
 const formatStart = (start: string) => `${dateTimeFormat.format(new Date(start))} Uhr`;
 
-const legendClass = 'mb-4 font-display text-xl font-semibold text-navy';
-const labelClass = 'mb-1.5 block text-sm font-semibold text-navy';
-const inputClass =
-  'w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-base text-navy placeholder:text-gray-light focus:border-primary focus:outline focus:outline-2 focus:outline-primary-light aria-invalid:border-red-600';
+const legendClass = 'mb-3 text-[21px] font-bold text-heading';
+const labelClass = 'mb-1.5 block text-[15px] font-semibold text-heading';
 const chipClass =
-  'inline-flex cursor-pointer items-center rounded-md border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-navy transition-colors hover:border-primary has-checked:border-primary has-checked:bg-primary has-checked:text-white has-focus-visible:outline has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary';
+  'flex cursor-pointer items-center justify-center rounded-md border border-field bg-page px-2 py-2 text-[15px] font-semibold text-heading hover:border-primary has-checked:border-primary has-checked:bg-primary has-checked:text-on-primary has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-primary';
 
 export function BookingForm() {
   const [topic, setTopic] = useState('');
@@ -93,16 +91,16 @@ export function BookingForm() {
       <div
         ref={successRef}
         tabIndex={-1}
-        className="rounded-xl border border-slate-200 bg-white p-6 shadow-md-custom outline-none md:p-10"
+        className="rounded-lg border border-line bg-card p-6 outline-none md:p-10"
       >
-        <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-success text-white">
+        <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-on-primary">
           <Icon name="check" width={24} height={24} />
         </span>
-        <h2 className="mb-3 font-display text-2xl font-semibold text-navy">
+        <h2 className="mb-3 text-[26px] leading-snug">
           {isPending ? 'Ihre Anfrage ist angekommen' : 'Ihr Termin ist gebucht'}
         </h2>
-        <p className="mb-3 font-semibold text-navy">{formatStart(result.start)}</p>
-        <p className="max-w-[560px] leading-relaxed">
+        <p className="mb-3 font-semibold text-heading">{formatStart(result.start)}</p>
+        <p className="max-w-[560px]">
           {isPending
             ? 'Sie erhalten gleich eine Eingangsbestätigung per E-Mail. Sobald ich den Termin bestätigt habe, bekommen Sie die Kalendereinladung mit dem Meeting-Link.'
             : 'Die Kalendereinladung mit dem Meeting-Link ist per E-Mail unterwegs.'}
@@ -116,7 +114,7 @@ export function BookingForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-10 rounded-xl border border-slate-200 bg-white p-5 shadow-md-custom md:p-10"
+      className="space-y-10 rounded-lg border border-line bg-card p-5 md:p-10"
     >
       <div className="grid gap-8 md:grid-cols-[1fr_240px]">
         <fieldset>
@@ -131,7 +129,7 @@ export function BookingForm() {
             minLength={3}
             maxLength={100}
             aria-invalid={invalid('topic')}
-            className={inputClass}
+            className="input"
           />
           <div className="mt-3 flex flex-wrap gap-2">
             {bookingTopicSuggestions.map((suggestion) => (
@@ -139,7 +137,7 @@ export function BookingForm() {
                 key={suggestion}
                 type="button"
                 onClick={() => setTopic(suggestion)}
-                className="cursor-pointer rounded-md bg-light px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-white"
+                className="cursor-pointer rounded-md border border-line px-3 py-1.5 text-[15px] font-medium text-primary hover:border-primary"
               >
                 {suggestion}
               </button>
@@ -148,7 +146,7 @@ export function BookingForm() {
         </fieldset>
         <fieldset>
           <legend className={legendClass}>Dauer</legend>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-3 gap-2">
             {bookingDurations.map((minutes) => (
               <label key={minutes} className={chipClass}>
                 <input
@@ -199,7 +197,7 @@ export function BookingForm() {
               minLength={2}
               maxLength={100}
               aria-invalid={invalid('name')}
-              className={inputClass}
+              className="input"
             />
           </div>
           <div>
@@ -214,12 +212,12 @@ export function BookingForm() {
               required
               maxLength={254}
               aria-invalid={invalid('email')}
-              className={inputClass}
+              className="input"
             />
           </div>
           <div className="md:col-span-2">
             <label htmlFor="booking-company" className={labelClass}>
-              Unternehmen <span className="font-normal text-gray">(optional)</span>
+              Unternehmen <span className="font-normal text-muted">(optional)</span>
             </label>
             <input
               id="booking-company"
@@ -227,12 +225,12 @@ export function BookingForm() {
               autoComplete="organization"
               maxLength={120}
               aria-invalid={invalid('company')}
-              className={inputClass}
+              className="input"
             />
           </div>
           <div className="md:col-span-2">
             <label htmlFor="booking-message" className={labelClass}>
-              Nachricht <span className="font-normal text-gray">(optional)</span>
+              Nachricht <span className="font-normal text-muted">(optional)</span>
             </label>
             <textarea
               id="booking-message"
@@ -241,7 +239,7 @@ export function BookingForm() {
               maxLength={2000}
               placeholder="Was sollte ich vorab wissen?"
               aria-invalid={invalid('message')}
-              className={inputClass}
+              className="input"
             />
           </div>
           <div className="absolute -left-[9999px]" aria-hidden="true">
@@ -252,25 +250,25 @@ export function BookingForm() {
       </fieldset>
 
       <div>
-        <p className="mb-4 font-semibold text-navy" aria-live="polite">
+        <p className="mb-4 font-semibold text-heading" aria-live="polite">
           {start ? `${formatStart(start)} · ${duration} Minuten` : 'Noch kein Termin ausgewählt'}
         </p>
         {error && (
-          <p role="alert" className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+          <p role="alert" className="mb-4 rounded-md border border-danger bg-danger-soft px-4 py-3 text-[15px] text-danger">
             {error.message}
           </p>
         )}
         <button
           type="submit"
           disabled={isSending}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-white shadow-sm-custom transition-colors hover:bg-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-default disabled:opacity-60"
+          className="btn"
         >
           <Icon name="send" width={18} height={18} />
           {isSending ? 'Wird gesendet …' : 'Termin anfragen'}
         </button>
-        <p className="mt-4 max-w-[620px] text-sm leading-relaxed text-gray">
+        <p className="mt-4 max-w-[620px] text-[15px] text-muted">
           Ihre Angaben werden zur Terminabwicklung an Cal.com übermittelt. Details stehen in der{' '}
-          <Link to="/datenschutz" className="text-primary underline underline-offset-2 hover:text-primary-dark">
+          <Link to="/datenschutz" className="link">
             Datenschutzerklärung
           </Link>
           .
