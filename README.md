@@ -26,7 +26,7 @@
 
 - [Highlights](#highlights)
 - [Architektur](#architektur)
-- [Tech Stack](#tech-stack)
+- [Tech-Stack](#tech-stack)
 - [Schnellstart](#schnellstart)
 - [Projektstruktur](#projektstruktur)
 - [Build & Prerendering](#build--prerendering)
@@ -77,7 +77,7 @@ flowchart LR
 
 ---
 
-## Tech Stack
+## Tech-Stack
 
 | Bereich | Technologien |
 |---|---|
@@ -194,7 +194,7 @@ Der Build läuft in vier Schritten:
 
 1. **`tsc -b`** – TypeScript-Check
 2. **`vite build`** – erzeugt `frontend/dist`
-3. **`scripts/prerender.mjs`** – Puppeteer rendert jede öffentliche Route (Startseite, Blog, Blogartikel, Projektseiten, Impressum, Datenschutz) nach `dist/<route>/index.html` und prüft jede Seite mit und ohne JavaScript:
+3. **`scripts/prerender.mjs`** – Puppeteer rendert jede öffentliche Route (Startseite, Blog, Blogartikel, Projektseiten, Terminseite, Impressum, Datenschutz) nach `dist/<route>/index.html` und prüft jede Seite mit und ohne JavaScript:
    - genau eine `<h1>`
    - kein doppelter Inhalt
    - keine Konsolenfehler
