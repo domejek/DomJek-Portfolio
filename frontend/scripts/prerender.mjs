@@ -10,7 +10,7 @@
  *   3. Alle Snapshots schreiben – erst danach verifizieren, damit kein
  *      teilweise beschriebenes `dist` gelesen wird.
  *   4. Prüfen: mit JS genau ein H1 und keine Konsolenfehler, ohne JS derselbe
- *      Inhalt und sichtbare Scroll-Animationen.
+ *      Inhalt, kein fest eingebauter Farbmodus und keine unsichtbaren Animationen.
  */
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -137,14 +137,18 @@ async function snapshotRoute(browser, baseUrl, route, fixtures) {
       throw new Error(`Konsolenfehler auf ${route}: ${errors.join(' | ')}`);
     }
 
-    // Die Animationen werden nur mit JS aktiviert (siehe main.tsx/index.css).
-    // Ohne die Klasse ist das statische HTML auch mit deaktiviertem JS lesbar.
+    // Den Farbmodus setzt public/theme.js bei jedem Besucher selbst.
     // Tagesaktuelle Bereiche (Terminkalender) gehören nicht ins statische HTML.
     await page.evaluate(() => {
-      document.documentElement.classList.remove('js');
+      delete document.documentElement.dataset.theme;
+      // Vite trägt nachgeladene Chunks mit der Adresse des Preview-Servers ein.
+      document.querySelectorAll('link[rel="modulepreload"]').forEach((link) => {
+        link.setAttribute('href', new URL(link.href).pathname);
+      });
       document.querySelectorAll('[data-prerender-skip]').forEach((element) => element.replaceChildren());
     });
     const html = await page.content();
+    assert(!html.includes(new URL(baseUrl).origin), `${route}: Adresse des Preview-Servers im HTML`);
 
     return { route, html, title: state.title, h1: state.h1[0] };
   } finally {
@@ -195,6 +199,7 @@ async function verifyWithoutJs(browser, baseUrl, snapshot) {
     const state = await page.evaluate(() => ({
       title: document.title,
       h1: [...document.querySelectorAll('h1')].map((element) => element.textContent?.trim() ?? ''),
+      theme: document.documentElement.dataset.theme,
       hiddenAnimated: [...document.querySelectorAll('.animate-on-scroll')].filter(
         (element) => getComputedStyle(element).opacity === '0',
       ).length,
@@ -203,6 +208,7 @@ async function verifyWithoutJs(browser, baseUrl, snapshot) {
     assert(state.h1.length === 1, `${snapshot.route}: ohne JS fehlt der H1 oder er ist doppelt: ${JSON.stringify(state.h1)}`);
     assert(state.h1[0] === snapshot.h1, `${snapshot.route}: ohne JS anderer H1: ${state.h1[0]}`);
     assert(state.title === snapshot.title, `${snapshot.route}: ohne JS anderer Titel: ${state.title}`);
+    assert(state.theme === undefined, `${snapshot.route}: data-theme ist fest im HTML: ${state.theme}`);
     assert(state.hiddenAnimated === 0, `${snapshot.route}: ${state.hiddenAnimated} animierte Elemente bleiben ohne JS unsichtbar`);
   } finally {
     await context.close();

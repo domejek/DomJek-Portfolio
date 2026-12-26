@@ -1,8 +1,11 @@
 import type { ComponentType } from 'react';
 import type { BlogPostMeta } from '../types';
 
+/** `components` ersetzt die HTML-Elemente der MDX-Artikel durch gestaltete Varianten. */
+type BlogContent = ComponentType<{ components?: object }>;
+
 interface BlogModule {
-  default: ComponentType;
+  default: BlogContent;
   meta: BlogPostMeta;
 }
 
@@ -10,13 +13,11 @@ const modules = import.meta.glob<BlogModule>('../content/blog/*.mdx', { eager: t
 
 export interface BlogPost {
   meta: BlogPostMeta;
-  Content: ComponentType;
+  Content: BlogContent;
 }
 
-export const blogPosts: BlogPost[] = Object.values(modules)
-  .map((mod) => ({ meta: mod.meta, Content: mod.default }))
-  .sort((a, b) => b.meta.title.localeCompare(a.meta.title));
-
+/** Artikel samt Text. Für Listen und Verweise genügt `blogMeta`. */
 export function getBlogPost(slug: string): BlogPost | undefined {
-  return blogPosts.find((post) => post.meta.slug === slug);
+  const mod = Object.values(modules).find(({ meta }) => meta.slug === slug);
+  return mod && { meta: mod.meta, Content: mod.default };
 }

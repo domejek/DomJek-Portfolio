@@ -1,26 +1,30 @@
 # Dominik Jeksties – Softwareentwickler aus Hagen
 
-> Portfolio von Dominik Jeksties: Full-Stack-Entwicklung mit PHP/Laravel, JavaScript/React/Node.js, Python, PostgreSQL/InfluxDB, Grafana-Monitoring und Docker.
+> Portfolio von Dominik Jeksties: Full-Stack-Entwickler für Web, Daten und Monitoring. PHP, TypeScript, JavaScript, Python und Grafana. Aus Hagen, gern auch remote.
 
-Diese Website ist die persönliche Portfolio-Seite von Dominik Jeksties (Softwareentwickler, Hagen/NRW). Sie enthält Blog-Artikel, Projektbeschreibungen, den beruflichen Werdegang, den Tech Stack und Kontaktinformationen. Alle Inhalte sind auf Deutsch. Kanonische Basis: https://dominikjeksties.de
+Diese Website ist die persönliche Portfolio-Seite von Dominik Jeksties (Softwareentwickler, Hagen/NRW). Sie enthält Blog-Artikel, Projektbeschreibungen, den beruflichen Werdegang, den Tech-Stack und Kontaktinformationen. Alle Inhalte sind auf Deutsch. Kanonische Basis: https://dominikjeksties.de
 
 ## Blog
 
-- [Blog – Tutorials, Case Studies & Einblicke](https://dominikjeksties.de/blog): Übersicht aller Artikel zu PHP, Grafana, Monitoring, Docker und DevOps.
-- [Batterie-Container-Monitoring mit Grafana, InfluxDB & Telegraf](https://dominikjeksties.de/blog/batterie-container-monitoring-grafana-influxdb): Case Study über 30 verteilte Batterie-Container-Standorte, Telegraf/MQTT/Modbus und Grafana-Dashboards.
-- [Energiemarkt-Daten mit Python & Plotly visualisieren](https://dominikjeksties.de/blog/energiemarkt-visualisierung-python-plotly): Tutorial zum automatisierten Abruf und Visualisieren von aFFR- und FCR-Werten mit Python, Pandas, Plotly und Selenium.
+- [Blog](https://dominikjeksties.de/blog): Übersicht aller Artikel zu Grafana, InfluxDB, Python und PHP.
+- [Batterie-Container-Monitoring mit Grafana, InfluxDB & Telegraf](https://dominikjeksties.de/blog/batterie-container-monitoring-grafana-influxdb): Case Study zum Monitoring von Batterie-Containern an über 30 Standorten mit Telegraf, MQTT, Modbus und Grafana-Dashboards.
+- [Energiemarkt-Daten mit Python & Plotly visualisieren](https://dominikjeksties.de/blog/energiemarkt-visualisierung-python-plotly): Tutorial zum automatisierten Abruf und Visualisieren von aFRR- und FCR-Werten mit Python, Pandas, Plotly und Selenium.
 - [Kimai-Abwesenheiten in Grafana visualisieren](https://dominikjeksties.de/blog/kimai-abwesenheiten-grafana-visualisieren): PHP-Brücke zwischen Kimai-API und Grafana für eine Team-Abwesenheitsübersicht.
 
 ## Projekte
 
-- [DomJek-Portfolio](https://dominikjeksties.de/projekte/domjek-portfolio): Diese Website – React/Nginx-Frontend, Node.js-API, Docker und Cloudflare Workers.
-- [Absences Grafana Kimai](https://dominikjeksties.de/projekte/absences-grafana-kimai): Visualisierung von Urlaub, Krankheit und Feiertagen aus Kimai in Grafana.
-- [DomJek-LaravelREST](https://dominikjeksties.de/projekte/domjek-laravelrest): RESTful API mit Laravel, CRUD, Authentifizierung und API-Ressourcen.
-- [DomJek-Energiemarktdarstellung](https://dominikjeksties.de/projekte/energiemarktdarstellung): Abruf und Visualisierung von aFFR-/FCR-Werten des deutschen Energiemarkts mit Python, Pandas und Plotly.
+- [Regelenergiemarkt](https://dominikjeksties.de/projekte/energiemarktdarstellung): Lädt Ausschreibungsdaten von regelleistung.net und zeigt, wie viel Regelenergie für das deutsche Stromnetz ausgeschrieben wird. Angular, FastAPI, Python und Plotly.
+- [Raumbuchung](https://github.com/domejek/DomJek-Buchungssytem): Räume suchen, als Favorit merken und buchen, auch als Serie. Die Anmeldung läuft per PIN. React, TypeScript und Laravel.
+- Praxis-Auslastung (Programmierprojekt, nicht im Einsatz): Wochenübersicht für eine erfundene Arztpraxis mit Auslastung, versäumten Terminen und Behandlungen.
+- [Kimai in Grafana](https://dominikjeksties.de/projekte/absences-grafana-kimai): Zeigt Abwesenheiten aus der Zeiterfassung als Übersicht fürs Team.
+- [Aufgaben-API](https://dominikjeksties.de/projekte/domjek-laravelrest): Aufgabenverwaltung mit Rollen und einer Abfrage überfälliger Aufgaben, abgesichert mit über 100 automatisierten Tests. PHP und Laravel.
+- [Click & Collect](https://github.com/domejek/DomJek-ShopwarePluginLearn): Shopware-Plugin, mit dem Kunden im Checkout ein Abholfenster wählen.
+- [Quarkus-Rechner](https://github.com/domejek/DomJek-QuarkusCalculator): Java-Dienst, der alle zehn Sekunden Zufallswerte abruft, Mittelwert und Abweichungen berechnet und in InfluxDB speichert.
+- [DomJek-Portfolio](https://dominikjeksties.de/projekte/domjek-portfolio): Diese Website. Vorgerendertes React-Frontend und eine API mit Hono auf Cloudflare Workers.
 
 ## Weitere Seiten
 
-- [Startseite](https://dominikjeksties.de/): Profil, beruflicher Werdegang, Tech Stack, Projekte und FAQ.
+- [Startseite](https://dominikjeksties.de/): Projekte, simulierte Messwerte eines Batterie-Containers, Erfahrung, Tech-Stack, Werdegang und Kontakt.
 - [Termin anfragen](https://dominikjeksties.de/termin): Online-Gespräch zu einem frei wählbaren Thema anfragen.
 - [Impressum](https://dominikjeksties.de/impressum)
 - [Datenschutz](https://dominikjeksties.de/datenschutz)

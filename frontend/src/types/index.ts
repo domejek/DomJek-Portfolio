@@ -1,17 +1,14 @@
 export interface PersonalInfo {
   name: string;
-  /** Anzeige-Rolle im Hero, z. B. „Softwareentwickler aus Hagen“. */
+  /** Anzeige-Rolle im Einstieg. */
   role: string;
   /** Jobtitel für strukturierte Daten (schema.org `jobTitle`). */
   jobTitle: string;
+  /** Zeile unter der Rolle im Einstieg. */
   subtitle: string;
-  location: string;
-  country: string;
-  availability: string;
   email: string;
   phone: string;
   phoneHref: string;
-  languages: string[];
   /** Fachliche Schwerpunkte für schema.org `knowsAbout`. */
   knowsAbout: string[];
   githubUrl: string;
@@ -21,63 +18,42 @@ export interface PersonalInfo {
   description: string;
 }
 
-export interface QuickFact {
-  icon: string;
-  value: string;
-  label: string;
-}
-
 export interface TimelineEntry {
-  date: string;
   title: string;
+  /** Unternehmen oder Schule mit Ort. */
+  place: string;
+  period: string;
+}
+
+export interface ExperienceEntry {
   company: string;
-  descriptions: string[];
-  techTags?: string[];
-}
-
-export interface SoftSkill {
-  icon: string;
-  title: string;
-  description: string;
-}
-
-export interface VolunteeringHighlight {
-  title: string;
-  description: string;
-}
-
-export interface Volunteering {
-  icon: string;
-  title: string;
-  description: string;
-  highlights: VolunteeringHighlight[];
+  period: string;
+  topics: { title: string; description: string }[];
 }
 
 export interface TechItem {
   name: string;
   category: string;
-  description: string;
-  level?: number;
+  description?: string;
 }
+
+export type ProjectImageKey = 'energie' | 'buchung' | 'praxis';
 
 export interface Project {
+  /** Name des Repositorys oder Projekts. */
   name: string;
+  /** Anzeigename, falls er vom Namen abweicht. */
+  title?: string;
   description: string;
+  /** Kurztext für die Startseite, sonst gilt `description`. */
+  summary?: string;
   technologies: string[];
-  github: string;
+  github?: string;
+  /** Nur Projekte mit Slug haben eine eigene Seite unter `/projekte/<slug>`. */
   slug?: string;
-}
-
-export interface FAQItem {
-  question: string;
-  answer: string;
-}
-
-export interface ContactLink {
-  label: string;
-  href: string;
-  icon: string;
-  external?: boolean;
+  image?: ProjectImageKey;
+  /** Platz auf der Startseite. Ohne Angabe erscheint das Projekt dort nicht. */
+  homeRank?: number;
 }
 
 export interface BlogPostMeta {

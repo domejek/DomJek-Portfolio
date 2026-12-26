@@ -1,120 +1,330 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/inter-tight";
+@import "@fontsource-variable/public-sans";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @theme {
-  --color-primary: #3e5a86;
-  --color-primary-light: #5b77a3;
-  --color-primary-dark: #2f4668;
-  --color-accent: #3e5a86;
-  --color-navy: #101828;
-  --color-navy-light: #1f2a3a;
-  --color-slate: #3b4653;
-  --color-gray: #5b6674;
-  --color-gray-light: #8a94a6;
-  --color-light: #f2f5f9;
-  --color-lighter: #f8fafc;
-  --color-success: #2f9e6e;
+  --breakpoint-*: initial;
+  --breakpoint-sm: 601px;
+  --breakpoint-md: 801px;
+  --breakpoint-lg: 901px;
+  --breakpoint-xl: 1001px;
 
-  --shadow-sm-custom: 0 1px 2px rgba(16, 24, 40, 0.06);
-  --shadow-md-custom: 0 2px 6px rgba(16, 24, 40, 0.07);
-  --shadow-lg-custom: 0 8px 24px rgba(16, 24, 40, 0.08);
-  --shadow-xl-custom: 0 12px 32px rgba(16, 24, 40, 0.1);
+  --font-sans: 'Public Sans Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
 
-  --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
-  --font-display: 'Inter Tight Variable', 'Inter Variable', system-ui, -apple-system, sans-serif;
+  /* Flächen */
+  --color-page: #fff;
+  --color-tint: #f3f7fb;
+  --color-card: #fff;
+  --color-panel: #fff;
+  --color-portrait: #d7e6f3;
+  --color-band: #0a6ebd;
+
+  /* Text */
+  --color-heading: #14202c;
+  --color-body: #33404d;
+  --color-muted: #5b6875;
+
+  /* Akzent */
+  --color-primary: #0a6ebd;
+  --color-primary-strong: #085792;
+  --color-on-primary: #fff;
+
+  /* Linien */
+  --color-line: #d9e2ea;
+  --color-line-soft: #e3e9ef;
+  --color-field: #7d8b99;
+  --color-grid: #dfe6ed;
+
+  /* Meldungen */
+  --color-danger: #a32020;
+  --color-danger-soft: #fdf1f1;
 }
 
-html {
-  scroll-behavior: smooth;
+:root {
+  color-scheme: light;
 }
 
-body {
-  @apply bg-white font-sans text-slate antialiased;
+[data-theme=dark] {
+  color-scheme: dark;
+
+  --color-page: #111c2b;
+  --color-tint: #17263a;
+  --color-card: #1e2f45;
+  --color-panel: #1a2a3e;
+  --color-band: #0b5b9c;
+
+  --color-heading: #f3f6fa;
+  --color-body: #c5d0dc;
+  --color-muted: #9aabbc;
+
+  --color-primary: #62b3f7;
+  --color-primary-strong: #93cbfa;
+  --color-on-primary: #0d1826;
+
+  --color-line: #30455f;
+  --color-line-soft: #28394e;
+  --color-field: #7389a3;
+  --color-grid: #2b3e55;
+
+  --color-danger: #ffb4ab;
+  --color-danger-soft: #3a2430;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Höhe der klebenden Kopfzeile samt Linie: Abschnitte schließen direkt an */
+    scroll-padding-top: 71px;
+  }
+
+  body {
+    @apply bg-page font-sans text-body;
+    font-size: 17px;
+    line-height: 1.6;
+    /* Public Sans zieht sonst Leerzeichen neben Binde- und Gedankenstrichen zusammen */
+    font-kerning: none;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3,
+  b {
+    @apply font-bold text-heading;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Inhaltsbreite; heißt nicht `container`, weil Tailwind so eine eigene Klasse hat */
+  .wrap {
+    width: calc(100% - 40px);
+    max-width: 1180px;
+    margin-inline: auto;
+
+    @variant sm {
+      width: calc(100% - 80px);
+    }
+  }
+
+  .section {
+    padding-block: 60px;
+
+    @variant md {
+      padding-block: 84px;
+    }
+  }
+
+  .section-title {
+    font-kerning: normal;
+    font-size: 30px;
+    letter-spacing: -0.02em;
+
+    @variant md {
+      font-size: 36px;
+    }
+  }
+
+  /* Einleitung unter einer Abschnittsüberschrift */
+  .section-intro {
+    max-width: 38em;
+    margin: 12px auto 44px;
+    text-align: center;
+    text-wrap: balance;
+    font-size: 18px;
+  }
+
+  /* Ziele innerhalb eines Abschnitts brauchen Luft unter der Kopfzeile */
+  .anchor-inset {
+    scroll-margin-top: 24px;
+  }
+
+  /* Überschrift einer Unterseite */
+  .page-title {
+    font-size: 32px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+
+    @variant md {
+      font-size: 42px;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 22px;
+    border: 1.5px solid var(--color-primary);
+    border-radius: 6px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-primary-strong);
+      background: var(--color-primary-strong);
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
+  }
+
+  /* Auf Handys untereinander und gleich breit */
+  .btn-group {
+    display: grid;
+    gap: 12px;
+    max-width: 280px;
+    margin: 28px auto 0;
+
+    @variant sm {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: none;
+    }
+  }
+
+  .btn-outline {
+    background: var(--color-page);
+    color: var(--color-primary);
+
+    [data-theme=dark] & {
+      background: none;
+    }
+
+    &:hover {
+      background: none;
+      color: var(--color-primary-strong);
+    }
+  }
+
+  .link {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    &:hover {
+      color: var(--color-primary-strong);
+    }
+  }
+
+  /* Verlinkter Projektname: Textfarbe mit blauer Linie */
+  .title-link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+
+  .input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--color-field);
+    border-radius: 6px;
+    background: var(--color-page);
+    color: var(--color-heading);
+    font-size: 16px;
+
+    &::placeholder {
+      color: var(--color-muted);
+      opacity: 1;
+    }
+
+    &:focus {
+      border-color: var(--color-primary);
+      outline: 2px solid var(--color-primary);
+      outline-offset: 0;
+    }
+
+    &[aria-invalid=true] {
+      border-color: var(--color-danger);
+    }
+  }
+
+  /* Hinweiskasten in Blogartikeln (JSX-Element im MDX) */
+  .highlight-box {
+    margin-block: 24px;
+    padding: 20px 24px;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    background: var(--color-tint);
+    overflow-wrap: anywhere;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+
+    th,
+    td {
+      padding: 6px 8px 6px 0;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    th {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-muted);
+    }
+  }
+
+  /* Logos: Farben je Modus kommen als --l/--d aus BrandIcon */
+  .brand-icon {
+    fill: var(--l, currentColor);
+
+    [data-theme=dark] & {
+      fill: var(--d, currentColor);
+    }
+  }
+
+  .chart text {
+    font-size: 17px;
+    fill: var(--color-muted);
+
+    @variant sm {
+      font-size: 12px;
+    }
+  }
+}
+
+/* Ohne Ebene, damit es den Absatzabstand der MDX-Komponenten schlägt */
+.highlight-box p {
   margin: 0;
 }
 
-[id] {
-  scroll-margin-top: 88px;
-}
-
-section:focus-visible {
-  outline: 2px solid var(--color-primary-light);
-  outline-offset: -2px;
-}
-
-.container {
-  @apply mx-auto w-full max-w-6xl px-5;
-}
-
-@keyframes fade-in-left {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes fade-in-right {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.animate-fade-in-left {
-  animation: fade-in-left 0.8s ease-out;
-}
-
-.animate-fade-in-right {
-  animation: fade-in-right 0.8s ease-out 0.2s backwards;
-}
-
-/* Ohne JS bleibt der Inhalt sichtbar; die Animation wird erst mit JS aktiviert. */
-.js .animate-on-scroll {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.5s ease-out,
-    transform 0.5s ease-out;
-}
-
-.js .animate-on-scroll.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .js .animate-on-scroll,
-  .js .animate-on-scroll.visible {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .animate-fade-in-left,
-  .animate-fade-in-right {
-    animation: none;
-  }
-
-  /* Weitere Transitions (FAQ, Navbar, Hover) effektiv abschalten */
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }
