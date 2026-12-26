@@ -1,68 +1,93 @@
 [
     {
-        "name": "PHP & Laravel",
-        "category": "Sprachen & Frameworks",
-        "description": "Server-seitige Entwicklung mit PHP 8+, Laravel Framework, Datenschnittstellen und Steuerungsprogramme.",
-        "level": 5
+        "name": "PHP",
+        "category": "Web",
+        "description": "Server-seitige Entwicklung mit PHP 8+, Laravel Framework, Datenschnittstellen und Steuerungsprogramme."
     },
     {
-        "name": "Python",
-        "category": "Sprachen",
-        "description": "Scripting, Datenauswertung und Analysen für Monitoring-Workflows und Automatisierung.",
-        "level": 4
+        "name": "JavaScript",
+        "category": "Web",
+        "description": "Frontend-Entwicklung, REST APIs und serverseitige Anwendungen mit Node.js."
     },
     {
-        "name": "JavaScript & NodeJS",
-        "category": "Sprachen & Frameworks",
-        "description": "Frontend-Entwicklung, REST APIs und serverseitige Anwendungen mit NodeJS.",
-        "level": 4
+        "name": "TypeScript",
+        "category": "Web"
     },
     {
-        "name": "React & HTML/CSS",
-        "category": "Frontend",
-        "description": "Moderne Webanwendungen mit React Framework und responsive Design.",
-        "level": 4
+        "name": "React",
+        "category": "Web",
+        "description": "Moderne Webanwendungen mit React Framework und responsive Design."
+    },
+    {
+        "name": "Angular",
+        "category": "Web"
+    },
+    {
+        "name": "Tailwind CSS",
+        "category": "Web"
+    },
+    {
+        "name": "Kirby CMS",
+        "category": "Web",
+        "description": "Headless/dateibasiertes CMS über Kirby, responsive Websites und Template-Entwicklung mit HTML/CSS/JavaScript."
     },
     {
         "name": "PostgreSQL",
-        "category": "Datenbanken",
-        "description": "Betrieb und Optimierung mit Fokus auf Performance und Datenstabilität.",
-        "level": 5
+        "category": "Daten",
+        "description": "Betrieb und Optimierung mit Fokus auf Performance und Datenstabilität."
     },
     {
-        "name": "InfluxDB & MySQL",
-        "category": "Datenbanken",
-        "description": "Time-Series Daten für Monitoring und relationale Datenbanken für Web-Anwendungen.",
-        "level": 4
+        "name": "InfluxDB",
+        "category": "Daten",
+        "description": "Zeitreihen für Monitoring."
     },
     {
-        "name": "Grafana & Prometheus",
+        "name": "MySQL",
+        "category": "Daten",
+        "description": "Relationale Datenbanken für Web-Anwendungen."
+    },
+    {
+        "name": "Python",
+        "category": "Daten",
+        "description": "Scripting, Datenauswertung und Analysen für Monitoring-Workflows und Automatisierung."
+    },
+    {
+        "name": "Plotly",
+        "category": "Daten"
+    },
+    {
+        "name": "Grafana",
         "category": "Monitoring",
-        "description": "Monitoring-Infrastruktur mit Dashboards, Telegraf, MQTT und Modbus Integration.",
-        "level": 5
+        "description": "Monitoring-Infrastruktur mit Dashboards, Telegraf, MQTT und Modbus-Integration."
     },
     {
-        "name": "Docker & Portainer",
-        "category": "DevOps",
-        "description": "Containerisierung und Management für konsistente Entwicklungs- und Produktionsumgebungen.",
-        "level": 4
+        "name": "Telegraf",
+        "category": "Monitoring"
     },
     {
-        "name": "Linux & Apache/Nginx",
-        "category": "DevOps",
-        "description": "Linux/Ubuntu-Server Administration und Webserver-Konfiguration.",
-        "level": 4
+        "name": "MQTT",
+        "category": "Monitoring"
     },
     {
-        "name": "Kirby CMS & Frontend",
-        "category": "CMS & Frontend",
-        "description": "Headless/dateibasiertes CMS über Kirby, responsive Websites und Template-Entwicklung mit HTML/CSS/JavaScript.",
-        "level": 3
+        "name": "Modbus",
+        "category": "Monitoring"
     },
     {
-        "name": "GitHub/GitLab & REST API",
-        "category": "Tools",
-        "description": "Versionskontrolle, kollaborative Entwicklung und REST API Design.",
-        "level": 4
+        "name": "Docker",
+        "category": "Betrieb und Sprachen",
+        "description": "Containerisierung und Management für konsistente Entwicklungs- und Produktionsumgebungen."
+    },
+    {
+        "name": "GitHub Actions",
+        "category": "Betrieb und Sprachen"
+    },
+    {
+        "name": "Ubuntu",
+        "category": "Betrieb und Sprachen",
+        "description": "Linux/Ubuntu-Server Administration und Webserver-Konfiguration."
+    },
+    {
+        "name": "Perl",
+        "category": "Betrieb und Sprachen"
     }
 ]

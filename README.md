@@ -41,15 +41,17 @@
 
 ## Highlights
 
-- ⚛️ **React-SPA** mit Vite, TypeScript und Tailwind CSS v4 – Hero, Über mich, Quick Facts, Tech Stack, Werdegang, Projekte, Soft Skills, Ehrenamt, FAQ und Kontakt
-- ✍️ **Blog mit MDX** – Artikel als `.mdx` inklusive eigener Komponenten (z. B. `HighlightBox`)
+- ⚛️ **React-SPA** mit Vite, TypeScript und Tailwind CSS v4 – Projekte, Messwerte, Erfahrung, Tech-Stack, Über mich, Werdegang, Blog und Kontakt
+- 🌗 **Hell und Dunkel** – startet hell, umschaltbar, ohne Aufblitzen beim Laden (`public/theme.js`)
+- 📈 **Vom Messwert zum Dashboard** – simulierter Tag eines Batterie-Containers, bedienbar per Maus, Touch und Tastatur
+- ✍️ **Blog mit MDX** – Artikel als `.mdx` mit eigenen Komponenten (`mdxComponents`)
 - ⚡ **Serverless auf Cloudflare Workers** – ein Worker liefert API *und* statische Assets von der Edge
 - 🔎 **SEO-first** – jede öffentliche Route wird mit Puppeteer vorgerendert, dazu Sitemap, `robots.txt`, Meta-Tags, Open-Graph-Karte und JSON-LD (Structured Data)
 - 🚦 **Echte 404-Antworten** – unbekannte Routen bekommen Status 404 statt eines stillen SPA-Fallbacks
 - 🛡️ **Security-Header** für Assets (`_headers`) und API-Antworten (HSTS, `nosniff`, Referrer- und Permissions-Policy)
-- 🖼️ **Responsive Bilder** – Profilbild als WebP in mehreren Breiten
+- 🖼️ **Responsive Bilder** – Porträt als WebP in mehreren Breiten
 - 🤖 **`llms.txt`** für KI-Crawler und Agenten
-- 🔁 **CI/CD mit GitHub Actions** – Lint, Typecheck, Build, API-Tests und automatischer Deploy bei Push auf `main`
+- 🔁 **CI/CD mit GitHub Actions** – Lint, Typecheck, Unittests, Build, API-Tests und automatischer Deploy bei Push auf `main`
 
 ---
 
@@ -79,12 +81,12 @@ flowchart LR
 
 | Bereich | Technologien |
 |---|---|
-| **Frontend** | React 19, React Router 7, Vite 8, TypeScript 6, Tailwind CSS 4, Inter / Inter Tight (Fontsource) |
-| **Content** | MDX (`@mdx-js/rollup`, `@mdx-js/react`) |
+| **Frontend** | React 19, React Router 7, Vite 8, TypeScript 6, Tailwind CSS 4, Public Sans (Fontsource) |
+| **Content** | MDX (`@mdx-js/rollup`) |
 | **Backend** | Hono 4 (Cloudflare Worker + Node-Adapter für lokal) |
 | **Hosting** | Cloudflare Workers + Static Assets, Wrangler |
 | **Build & SEO** | Puppeteer-Prerendering, Sitemap-Generator, JSON-LD |
-| **Qualität** | oxlint, `tsc -b`, API-Smoke-Tests (Bash + curl) |
+| **Qualität** | oxlint, `tsc -b`, Vitest (Frontend), `node --test` (Backend), API-Smoke-Tests (Bash + curl) |
 | **Tooling** | [just](https://github.com/casey/just), GitHub Actions |
 
 ---
@@ -128,7 +130,9 @@ just dev     # Frontend + API mit Hot-Reload
 | `frontend/` | `npm run dev` | Vite-Dev-Server | 5173 |
 | `frontend/` | `npm run build` | Build + Prerendering + Sitemap | — |
 | `frontend/` | `npm run lint` | oxlint | — |
+| `frontend/` | `npm test` | Unittests mit Vitest | — |
 | `frontend/` | `npm run preview` | Build lokal ansehen | 4173 |
+| `backend/` | `npm test` | Unittests mit `node --test` | — |
 | `backend/` | `npm start` | Lokaler Node-Server | 3000 |
 | `backend/` | `npm run dev` | Node-Server mit Watch-Modus | 3000 |
 | `backend/` | `npm run dev:worker` | Worker lokal via `wrangler dev` (benötigt `frontend/dist`) | 8787 |
@@ -153,17 +157,17 @@ cp frontend/src/data/legal.local.example.json frontend/src/data/legal.local.json
 ```
 DomJek-Portfolio/
 ├── frontend/
-│   ├── public/                 # _headers, llms.txt, robots.txt, Favicons, OG-Bild, Lebenslauf
+│   ├── public/                 # _headers, theme.js, llms.txt, robots.txt, Favicons, OG-Bild, Lebenslauf
 │   ├── scripts/
 │   │   ├── prerender.mjs       # Puppeteer-Prerendering + Qualitätschecks pro Route
 │   │   └── generate-sitemap.mjs# sitemap.xml + routes.json nach dist/
 │   ├── src/
 │   │   ├── components/         # layout, sections, blog, projekte, legal, ui
-│   │   ├── pages/              # HomePage, Impressum, Datenschutz, NotFound
+│   │   ├── pages/              # HomePage, Termin, Impressum, Datenschutz, NotFound
 │   │   ├── content/blog/       # MDX-Artikel
-│   │   ├── data/               # Inhalte: Timeline, Skills, FAQ, Quick Facts, Legal …
-│   │   ├── hooks/              # usePageMeta, useStructuredData, useScrollAnimation, useMobileNav
-│   │   ├── lib/                # api.ts (API-Client mit Fallbacks), seo.ts, structuredData.ts
+│   │   ├── data/               # Inhalte: Erfahrung, Werdegang, Logos, Bilder, Legal …
+│   │   ├── hooks/              # usePageMeta, useStructuredData, useProjects, useMobileNav
+│   │   ├── lib/                # api.ts (API-Client mit Fallbacks), messwerte.ts, projects.ts, theme.ts, seo.ts …
 │   │   └── types/
 │   └── vite.config.ts          # Tailwind, MDX, Dev-Proxy /api → :3000
 ├── backend/
@@ -194,7 +198,7 @@ Der Build läuft in vier Schritten:
    - genau eine `<h1>`
    - kein doppelter Inhalt
    - keine Konsolenfehler
-   - keine unsichtbar hängengebliebenen Animationen
+   - kein fest eingebauter Farbmodus und keine unsichtbar hängengebliebenen Animationen
 4. **`scripts/generate-sitemap.mjs`** (`postbuild`) – schreibt `sitemap.xml` und `routes.json` nach `dist/`
 
 > [!NOTE]
@@ -275,7 +279,7 @@ CALCOM_EVENT_SLUG=terminanfrage
 | `/api/booking/slots` | GET | Freie Zeiten (`start`, `end`, `timeZone`, `duration`) |
 | `/api/booking` | POST | Terminanfrage anlegen |
 
-Projekt- und Tech-Stack-Antworten werden 5 Minuten gecacht (`stale-while-revalidate` für 24 h) und bringen eigene Security-Header mit. Unbekannte `/api/*`-Pfade liefern `404` als JSON. Fällt die API aus, nutzt das Frontend lokale Fallback-Daten aus `src/lib/api.ts`.
+Projekt- und Tech-Stack-Antworten werden 5 Minuten gecacht (`stale-while-revalidate` für 24 h) und bringen eigene Security-Header mit. Unbekannte `/api/*`-Pfade liefern `404` als JSON. Das Frontend hängt `?v=2` an beide Adressen. Diese Zahl in `src/lib/api.ts` erhöhen, wenn sich der Aufbau der Daten ändert, damit Browser keine alten Antworten weiterverwenden. Fällt die API aus oder antwortet sie ohne Liste, nutzt das Frontend lokale Fallback-Daten aus `src/lib/api.ts`.
 
 <details>
 <summary><b>Beispiel: <code>GET /api/projects</code></b></summary>
@@ -292,9 +296,11 @@ Projekt- und Tech-Stack-Antworten werden 5 Minuten gecacht (`stale-while-revalid
       "github": "https://github.com/domejek/DomJek-Portfolio"
     }
   ],
-  "count": 4
+  "count": 8
 }
 ```
+
+Optionale Felder: `slug` (nur dann gibt es eine Seite unter `/projekte/<slug>`), `title` (Anzeigename), `summary` (Kurztext), `image` (Bildschlüssel) und `homeRank` (Platz auf der Startseite). Änderungen in `backend/data` auch in `frontend/src/lib/api.ts` nachziehen, ein Unittest vergleicht beides.
 
 </details>
 
@@ -312,7 +318,7 @@ Projekt- und Tech-Stack-Antworten werden 5 Minuten gecacht (`stale-while-revalid
 
 | Workflow | Trigger | Schritte |
 |---|---|---|
-| [`ci.yml`](.github/workflows/ci.yml) | Push / PR auf `main` | oxlint → Typecheck → Build (inkl. Prerendering) → Unit- und API-Smoke-Tests |
+| [`ci.yml`](.github/workflows/ci.yml) | Push / PR auf `main` | oxlint → Typecheck → Unittests → Build (inkl. Prerendering) → Unit- und API-Smoke-Tests |
 | [`cloudflare-deploy.yml`](.github/workflows/cloudflare-deploy.yml) | Push auf `main`, manuell | Build → `wrangler deploy` |
 
 `just test` bildet den CI-Job `test-backend` lokal nach: `/health`, `/api/projects` und `/api/tech-stack` müssen mit HTTP 200 und `"success": true` antworten.

@@ -24,6 +24,10 @@
 /llms.txt
   Cache-Control: public, max-age=3600
 
+# Setzt den Farbmodus vor dem ersten Zeichnen. Ungehasht, daher nur einen Tag cachen.
+/theme.js
+  Cache-Control: public, max-age=86400
+
 # Dokumente und Icons: kurz cachen, damit Aktualisierungen zeitnah ankommen.
 /lebenslauf.pdf
   Cache-Control: public, max-age=86400

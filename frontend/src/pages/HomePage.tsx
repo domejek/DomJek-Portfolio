@@ -1,34 +1,33 @@
 import { About } from '../components/sections/About';
+import { BlogTeaser } from '../components/sections/BlogTeaser';
 import { Contact } from '../components/sections/Contact';
-import { FAQ } from '../components/sections/FAQ';
+import { Experience } from '../components/sections/Experience';
 import { Hero } from '../components/sections/Hero';
+import { Messwerte } from '../components/sections/Messwerte';
 import { Projects } from '../components/sections/Projects';
-import { QuickFacts } from '../components/sections/QuickFacts';
-import { SoftSkills } from '../components/sections/SoftSkills';
 import { TechStack } from '../components/sections/TechStack';
-import { Timeline } from '../components/sections/Timeline';
-import { Volunteering } from '../components/sections/Volunteering';
 import { usePageMeta } from '../hooks/usePageMeta';
+
+const summary =
+  'Full-Stack-Entwickler für Web, Daten und Monitoring. PHP, TypeScript, JavaScript, Python und Grafana. Aus Hagen, gern auch remote.';
 
 export function HomePage() {
   usePageMeta({
     title: 'Dominik Jeksties – Softwareentwickler aus Hagen',
-    description:
-      'Dominik Jeksties – Softwareentwickler aus Hagen. Full-Stack-Entwicklung mit PHP, JavaScript, Python, Monitoring und DevOps.',
+    description: `Dominik Jeksties, ${summary}`,
+    socialDescription: summary,
     path: '/',
   });
 
   return (
     <>
       <Hero />
-      <QuickFacts />
-      <About />
-      <Timeline />
-      <SoftSkills />
-      <Volunteering />
-      <TechStack />
       <Projects />
-      <FAQ />
+      <Messwerte />
+      <Experience />
+      <TechStack />
+      <About />
+      <BlogTeaser />
       <Contact />
     </>
   );

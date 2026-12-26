@@ -5,7 +5,8 @@
  * Quellen:
  *   - feste Routen (`/`, `/blog`, `/termin` …)
  *   - alle Blog-Slugs aus `src/content/blog/*.mdx`
- *   - alle Projekt-Slugs aus `../backend/data/projects.json`
+ *   - alle Projekte mit `slug` aus `../backend/data/projects.json`; Projekte ohne
+ *     Slug haben keine eigene Seite
  *
  * `routes.json` ist die Liste der gültigen App-Routen für den Cloudflare
  * Worker: bekannte Pfade bekommen das SPA-Shell mit 200, unbekannte mit 404.
@@ -61,7 +62,7 @@ async function collectProjectUrls() {
   const lastmod = toIsoDate(mtime);
 
   return projects
-    .map((project) => project.slug ?? project.name)
+    .map((project) => project.slug)
     .filter(Boolean)
     .map((slug) => ({ path: `/projekte/${slug}`, lastmod }));
 }

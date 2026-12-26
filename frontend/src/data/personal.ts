@@ -1,22 +1,19 @@
 import type { PersonalInfo } from '../types';
-import { profileImages } from './profileImages';
+import { portraitLarge } from './portraitImages';
 
 export const personal: PersonalInfo = {
   name: 'Dominik Jeksties',
-  role: 'Softwareentwickler aus Hagen',
+  role: 'Full-Stack-Entwickler für Web, Daten und Monitoring',
   jobTitle: 'Softwareentwickler',
-  subtitle: 'PHP, JavaScript, Python, Monitoring · NRW',
-  location: 'Hagen, Deutschland',
-  country: 'Deutschland',
-  availability: 'Offen für neue Chancen und Herausforderungen',
+  subtitle: 'PHP, TypeScript, JavaScript, Python und Grafana. Aus Hagen, gern auch remote.',
   email: 'dominik@jeksties.de',
   phone: '+49 175 9310672',
   phoneHref: 'tel:+491759310672',
-  languages: ['Deutsch (Muttersprache) · Englisch (gut)'],
   knowsAbout: [
     'PHP',
     'Laravel',
     'JavaScript',
+    'TypeScript',
     'React',
     'Node.js',
     'Python',
@@ -31,35 +28,7 @@ export const personal: PersonalInfo = {
   githubUrl: 'https://github.com/domejek',
   linkedinUrl: 'https://www.linkedin.com/in/dominik-jeksties-0162a7216/',
   resumePdf: '/lebenslauf.pdf',
-  profileImage: profileImages.large,
+  profileImage: portraitLarge,
   description:
-    'Softwareentwickler mit Erfahrung in Backend-Systemen, Frontend-Design, Datenverarbeitungen und Monitoring-Infrastrukturen.',
+    'Full-Stack-Entwickler für Web, Daten und Monitoring mit Erfahrung in PHP-Schnittstellen, PostgreSQL, InfluxDB und Grafana.',
 };
-
-export const aboutHighlights: string[] = [
-  'PHP & Laravel',
-  'Python',
-  'JavaScript, React & NodeJS',
-  'PostgreSQL & InfluxDB',
-  'Grafana & Monitoring',
-  'Docker & Portainer',
-  'REST APIs',
-  'Kirby CMS',
-];
-
-export const contactLinks = [
-  { label: 'E-Mail', href: 'mailto:dominik@jeksties.de', icon: 'mail' },
-  { label: 'Telefon', href: 'tel:+491759310672', icon: 'phone' },
-  {
-    label: 'GitHub',
-    href: 'https://github.com/domejek',
-    icon: 'github',
-    external: true,
-  },
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/dominik-jeksties-0162a7216/',
-    icon: 'linkedin',
-    external: true,
-  },
-];

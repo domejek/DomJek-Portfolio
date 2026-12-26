@@ -13,7 +13,7 @@ export function Datenschutz() {
 
   return (
     <LegalPage title="Datenschutzerklärung" updatedAt={legal.updatedAt}>
-      <p className="leading-relaxed">
+      <p>
         Diese Erklärung informiert darüber, welche personenbezogenen Daten beim Besuch dieser Website
         verarbeitet werden und welche Rechte daraus folgen. Die Website ist eine rein informative
         Portfolio-Seite ohne Benutzerkonten oder Shop. Über ein Formular können Termine angefragt
@@ -31,7 +31,7 @@ export function Datenschutz() {
             </span>
           ))}
           E-Mail:{' '}
-          <a href={`mailto:${legal.email}`} className="text-primary underline underline-offset-2 hover:text-primary-dark">
+          <a href={`mailto:${legal.email}`} className="link">
             {legal.email}
           </a>
         </p>
@@ -75,7 +75,7 @@ export function Datenschutz() {
       <LegalSection title="Terminanfragen">
         <p>
           Unter{' '}
-          <Link to="/termin" className="text-primary underline underline-offset-2 hover:text-primary-dark">
+          <Link to="/termin" className="link">
             Termin anfragen
           </Link>{' '}
           können Sie ein Online-Gespräch anfragen. Verarbeitet werden Name, E-Mail-Adresse, Anlass,
@@ -106,6 +106,20 @@ export function Datenschutz() {
           Diese Website setzt keine Cookies zu Analyse- oder Marketingzwecken und verwendet keine
           Tracking-, Statistik- oder Werbedienste. Es findet keine Profilbildung statt.
         </p>
+        <p>
+          Wenn Sie über den Schalter in der Kopfzeile zwischen heller und dunkler Darstellung wechseln,
+          speichert Ihr Browser diese Auswahl lokal auf Ihrem Gerät (Local Storage, Eintrag „theme“ mit
+          dem Wert „light“ oder „dark“). Die Speicherung dient nur dazu, die gewählte Darstellung beim
+          nächsten Besuch beizubehalten, und ist dafür nach § 25 Abs. 2 Nr. 2 TDDDG ohne Einwilligung
+          zulässig. Die Auswahl wird nicht an den Server übertragen. Sie bleibt gespeichert, bis Sie die
+          Websitedaten in Ihrem Browser löschen.
+        </p>
+        <p>
+          Damit Sie beim Zurückblättern wieder an derselben Stelle landen, merkt sich Ihr Browser außerdem
+          die Scrollposition der besuchten Seiten (Session Storage, Eintrag
+          „react-router-scroll-positions“). Diese Angaben werden ebenfalls nicht an den Server übertragen
+          und beim Schließen des Tabs gelöscht.
+        </p>
       </LegalSection>
 
       <LegalSection title="Externe Links">
@@ -128,7 +142,7 @@ export function Datenschutz() {
         </ul>
         <p>
           Zur Ausübung genügt eine Nachricht an{' '}
-          <a href={`mailto:${legal.email}`} className="text-primary underline underline-offset-2 hover:text-primary-dark">
+          <a href={`mailto:${legal.email}`} className="link">
             {legal.email}
           </a>
           .
@@ -148,7 +162,7 @@ export function Datenschutz() {
             href={legal.supervisoryAuthority.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-primary underline underline-offset-2 hover:text-primary-dark"
+            className="link"
           >
             {legal.supervisoryAuthority.url.replace('https://', '')}
           </a>

@@ -1,4 +1,3 @@
-import { MDXProvider } from '@mdx-js/react';
 import { Link, useParams } from 'react-router-dom';
 import { getBlogPost } from '../../data/blog';
 import { usePageMeta } from '../../hooks/usePageMeta';
@@ -27,12 +26,12 @@ export function BlogPost() {
 
   if (!post) {
     return (
-      <div className="container py-20 text-center">
-        <h1 className="mb-4 font-display text-3xl font-semibold text-navy">Beitrag nicht gefunden</h1>
-        <p className="mb-6 text-gray">
+      <div className="wrap section text-center">
+        <h1 className="page-title mb-4">Beitrag nicht gefunden</h1>
+        <p className="mb-6">
           Der gesuchte Blog-Beitrag existiert nicht oder wurde verschoben.
         </p>
-        <Link to="/blog" className="font-semibold text-primary no-underline hover:text-primary-dark">
+        <Link to="/blog" className="link font-semibold">
           Zurück zum Blog
         </Link>
       </div>
@@ -43,26 +42,25 @@ export function BlogPost() {
 
   return (
     <div>
-      <header className="border-b border-slate-200 bg-gradient-to-b from-light via-white to-white py-12 text-navy">
-        <div className="container">
+      <header className="bg-tint py-12 md:py-16">
+        <div className="wrap">
           <div className="mx-auto max-w-[720px]">
-            <Link to="/blog" className="mb-4 inline-block text-[0.95rem] font-medium text-gray no-underline hover:text-primary">
+            <Link to="/blog" className="link mb-5 inline-block text-base">
               &larr; Zurück zum Blog
             </Link>
-            <h1 className="mb-4 font-display text-3xl font-semibold leading-tight md:text-4xl">{meta.title}</h1>
-            <div className="text-sm text-gray">
-              <span>{meta.date}</span>
-              <span className="ml-6">· {meta.readTime}</span>
-              <span className="ml-6">· {meta.tags.join(', ')}</span>
-            </div>
+            <h1 className="page-title mb-4">{meta.title}</h1>
+            <p className="text-[15px] text-muted">
+              {meta.date}, {meta.readTime}
+            </p>
+            <p className="text-[15px] text-muted">{meta.tags.join(', ')}</p>
           </div>
         </div>
       </header>
 
-      <article className="container max-w-[720px] py-10">
-        <MDXProvider components={mdxComponents}>
-          <Content />
-        </MDXProvider>
+      <article className="wrap pt-10 pb-16 md:pb-20">
+        <div className="mx-auto max-w-[720px]">
+          <Content components={mdxComponents} />
+        </div>
       </article>
     </div>
   );

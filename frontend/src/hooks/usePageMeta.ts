@@ -10,6 +10,8 @@ type MetaType = 'website' | 'article';
 interface PageMetaOptions {
   title: string;
   description: string;
+  /** Text für geteilte Links, wenn er von `description` abweicht. */
+  socialDescription?: string;
   /** Pfad ohne Domain, z. B. `/blog/mein-beitrag`. */
   path: string;
   image?: string;
@@ -48,6 +50,7 @@ function upsertLink(rel: string, href: string): void {
 export function usePageMeta({
   title,
   description,
+  socialDescription = description,
   path,
   image = DEFAULT_OG_IMAGE,
   imageAlt = DEFAULT_OG_IMAGE_ALT,
@@ -63,7 +66,7 @@ export function usePageMeta({
     upsertLink('canonical', url);
 
     upsertMeta('property', 'og:title', title);
-    upsertMeta('property', 'og:description', description);
+    upsertMeta('property', 'og:description', socialDescription);
     upsertMeta('property', 'og:url', url);
     upsertMeta('property', 'og:type', type);
     upsertMeta('property', 'og:image', imageUrl);
@@ -76,10 +79,10 @@ export function usePageMeta({
 
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', title);
-    upsertMeta('name', 'twitter:description', description);
+    upsertMeta('name', 'twitter:description', socialDescription);
     upsertMeta('name', 'twitter:image', imageUrl);
     upsertMeta('name', 'twitter:image:alt', imageAlt);
 
     upsertMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
-  }, [title, description, path, image, imageAlt, type, noindex]);
+  }, [title, description, socialDescription, path, image, imageAlt, type, noindex]);
 }
