@@ -29,11 +29,10 @@
     {
         "name": "DomJek-Energiemarktdarstellung",
         "slug": "energiemarktdarstellung",
-        "title": "Regelenergiemarkt",
-        "summary": "Lädt Ausschreibungsdaten von regelleistung.net und zeigt, wie viel Regelenergie für das deutsche Stromnetz ausgeschrieben wird.",
-        "description": "Abfrage und Darstellung der aFRR- und FCR-Ausschreibungen in Deutschland. Die Anwendung lädt die Daten von regelleistung.net und zeigt Mengen und Verläufe in Diagrammen.",
-        "technologies": ["Angular", "FastAPI", "Python", "Plotly"],
-        "github": "https://github.com/domejek/DomJek-Energiemarktdarstellung",
+        "title": "Energiemarkt-Dashboard",
+        "summary": "Zeigt, woher Strom in Deutschland kommt, wie viel verbraucht wird und was er kostet, aus vier öffentlichen Quellen.",
+        "description": "Dashboard zum deutschen Strommarkt mit sechs Themen: Erzeugung, Verbrauch, Preise, Wetter, Anlagen und Regelleistung. Das Backend führt Daten von SMARD, dem Deutschen Wetterdienst, dem Marktstammdatenregister und regelleistung.net zusammen. So lässt sich zum Beispiel ablesen, wie stark der Wind die Stromerzeugung bestimmt.",
+        "technologies": ["React", "TypeScript", "FastAPI", "Python", "Plotly"],
         "image": "energie",
         "homeRank": 1
     },

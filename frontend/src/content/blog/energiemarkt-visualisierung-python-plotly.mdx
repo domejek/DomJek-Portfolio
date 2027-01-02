@@ -9,13 +9,13 @@ export const meta = {
   tags: ['Python', 'Pandas', 'Plotly', 'Selenium'],
 }
 
-*Hinweis: Der Artikel beschreibt die erste Fassung des Projekts. Heute besteht es aus einer Angular-Oberfläche und einem FastAPI-Backend.*
+*Hinweis: Der Artikel beschreibt die erste Fassung des Projekts. Heute ist daraus ein [Dashboard zum deutschen Strommarkt](/projekte/energiemarktdarstellung) mit React-Oberfläche und FastAPI-Backend geworden. Die Daten kommen ohne Selenium direkt aus Schnittstellen und Dateien der Anbieter.*
 
 Der deutsche Energiemarkt produziert täglich eine Vielzahl an Daten – von Regelenergiepreisen bis zu Netzfrequenzverläufen. In diesem Tutorial zeige ich, wie ich die aFRR (automatic Frequency Restoration Reserve) und FCR (Frequency Containment Reserve) Werte automatisiert abfrage und mit Python, Pandas und Plotly visualisiere.
 
 ## Das Projekt im Überblick
 
-Das Repository [DomJek-Energiemarktdarstellung](https://github.com/domejek/DomJek-Energiemarktdarstellung) ist ein Python-Skript, das die aktuellen aFRR- und FCR-Werte des deutschen Energiemarkts von öffentlichen Quellen abruft und in aussagekräftige Diagramme verwandelt. Die Herausforderung: Die Daten liegen oft als unstrukturierte HTML-Tabellen vor und müssen erst geparst werden.
+Die erste Fassung ist ein Python-Skript, das die aktuellen aFRR- und FCR-Werte des deutschen Energiemarkts von öffentlichen Quellen abruft und in aussagekräftige Diagramme verwandelt. Die Herausforderung: Die Daten liegen oft als unstrukturierte HTML-Tabellen vor und müssen erst geparst werden.
 
 ## Technischer Stack
 
@@ -129,7 +129,7 @@ Damit die Daten immer aktuell sind, läuft das Skript als Cron-Job:
 Das fertige Dashboard zeigt auf einen Blick die Entwicklung der Regelenergie-Märkte. Die Kombination aus Selenium (dynamischer Datenabruf), Pandas (Datenbereinigung) und Plotly (Visualisierung) ergibt eine robuste Pipeline, die sich leicht auf andere Datenquellen übertragen lässt.
 
 <div className="highlight-box">
-**Repository:** [github.com/domejek/DomJek-Energiemarktdarstellung](https://github.com/domejek/DomJek-Energiemarktdarstellung)
+**Heutiger Stand:** [Energiemarkt-Dashboard](/projekte/energiemarktdarstellung)
 </div>
 
 *Sie arbeiten an einem ähnlichen Projekt oder suchen Unterstützung bei Monitoring-Infrastruktur? Kontaktieren Sie mich gerne.*
