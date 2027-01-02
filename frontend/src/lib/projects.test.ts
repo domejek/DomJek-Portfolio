@@ -40,7 +40,7 @@ describe('selectHomeProjects', () => {
 
   it('zeigt die Projekte des Entwurfs in dessen Reihenfolge', () => {
     const { cards, compact } = selectHomeProjects(fallbackProjects);
-    expect(cards.map(projectTitle)).toEqual(['Regelenergiemarkt', 'Raumbuchung', 'Praxis-Auslastung']);
+    expect(cards.map(projectTitle)).toEqual(['Energiemarkt-Dashboard', 'Raumbuchung', 'Praxis-Auslastung']);
     expect(compact.map(projectTitle)).toEqual([
       'Kimai in Grafana',
       'Aufgaben-API',
@@ -83,6 +83,13 @@ describe('projectHref', () => {
   it('bevorzugt die eigene Unterseite vor dem Repository', () => {
     expect(projectHref(project('a', { slug: 'a', github: 'https://github.com/a' }))).toBe('/projekte/a');
     expect(projectHref(project('b', { github: 'https://github.com/b' }))).toBe('https://github.com/b');
+  });
+
+  // Das Repository ist privat, der Link führte Besucher auf eine 404-Seite
+  it('verlinkt das Energiemarkt-Dashboard nur auf die eigene Unterseite', () => {
+    const energie = byName('DomJek-Energiemarktdarstellung');
+    expect(projectHref(energie)).toBe('/projekte/energiemarktdarstellung');
+    expect(energie.github).toBeUndefined();
   });
 
   it('liefert für die Praxis-Auslastung keinen Link', () => {

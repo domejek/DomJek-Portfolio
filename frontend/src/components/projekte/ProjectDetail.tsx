@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { projectImages } from '../../data/projectImages';
+import { projectGallery, projectImages, type ProjectImage } from '../../data/projectImages';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { useProjects } from '../../hooks/useProjects';
 import { findProject, findProjectArticle, projectTitle } from '../../lib/projects';
@@ -7,6 +7,40 @@ import { truncate } from '../../lib/seo';
 import { TechTags } from '../ui/TechTags';
 
 const headingClass = 'mt-9 mb-2 text-[23px]';
+
+function Screenshot({ image, isLazy = false }: { image: ProjectImage; isLazy?: boolean }) {
+  return (
+    <figure className="mt-7">
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={1200}
+        height={750}
+        loading={isLazy ? 'lazy' : undefined}
+        className="rounded-lg border border-line"
+      />
+      {image.caption && (
+        <figcaption className="mt-2 text-[15px] text-muted">
+          {image.caption}
+          {image.isCcBy && (
+            <>
+              {', '}
+              <a
+                href="https://creativecommons.org/licenses/by/4.0/deed.de"
+                target="_blank"
+                rel="noopener license"
+                className="link"
+              >
+                CC BY 4.0
+              </a>
+            </>
+          )}
+          .
+        </figcaption>
+      )}
+    </figure>
+  );
+}
 
 export function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -36,6 +70,7 @@ export function ProjectDetail() {
   }
 
   const image = project.image && projectImages[project.image];
+  const gallery = project.image ? (projectGallery[project.image] ?? []) : [];
   const columnClass = `mx-auto ${image ? 'max-w-[900px]' : 'max-w-[720px]'}`;
 
   return (
@@ -47,15 +82,7 @@ export function ProjectDetail() {
               &larr; Zurück zu den Projekten
             </Link>
             <h1 className="page-title">{projectTitle(project)}</h1>
-            {image && (
-              <img
-                src={image.src}
-                alt={image.alt}
-                width={1200}
-                height={750}
-                className="mt-7 rounded-lg border border-line"
-              />
-            )}
+            {image && <Screenshot image={image} />}
           </div>
         </div>
       </header>
@@ -67,6 +94,15 @@ export function ProjectDetail() {
 
           <h2 className={headingClass}>Technologien</h2>
           <TechTags tags={project.technologies} />
+
+          {gallery.length > 0 && (
+            <>
+              <h2 className={headingClass}>Weitere Ansichten</h2>
+              {gallery.map((view) => (
+                <Screenshot key={view.src} image={view} isLazy />
+              ))}
+            </>
+          )}
 
           {(project.github || relatedPost) && (
             <>

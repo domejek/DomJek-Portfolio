@@ -13,7 +13,7 @@ Diese Website ist die persönliche Portfolio-Seite von Dominik Jeksties (Softwar
 
 ## Projekte
 
-- [Regelenergiemarkt](https://dominikjeksties.de/projekte/energiemarktdarstellung): Lädt Ausschreibungsdaten von regelleistung.net und zeigt, wie viel Regelenergie für das deutsche Stromnetz ausgeschrieben wird. Angular, FastAPI, Python und Plotly.
+- [Energiemarkt-Dashboard](https://dominikjeksties.de/projekte/energiemarktdarstellung): Zeigt, woher Strom in Deutschland kommt, wie viel verbraucht wird und was er kostet, aus vier öffentlichen Quellen. React, TypeScript, FastAPI, Python und Plotly.
 - [Raumbuchung](https://github.com/domejek/DomJek-Buchungssytem): Räume suchen, als Favorit merken und buchen, auch als Serie. Die Anmeldung läuft per PIN. React, TypeScript und Laravel.
 - Praxis-Auslastung (Programmierprojekt, nicht im Einsatz): Wochenübersicht für eine erfundene Arztpraxis mit Auslastung, versäumten Terminen und Behandlungen.
 - [Kimai in Grafana](https://dominikjeksties.de/projekte/absences-grafana-kimai): Zeigt Abwesenheiten aus der Zeiterfassung als Übersicht fürs Team.

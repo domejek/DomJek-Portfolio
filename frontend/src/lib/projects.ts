@@ -1,7 +1,7 @@
 import { blogMeta } from '../data/blogMeta';
 import type { BlogPostMeta, Project } from '../types';
 
-/** Anzeigename, z. B. „Regelenergiemarkt“ statt des Repository-Namens. */
+/** Anzeigename, z. B. „Energiemarkt-Dashboard“ statt des Repository-Namens. */
 export function projectTitle(project: Project): string {
   return project.title ?? project.name;
 }
